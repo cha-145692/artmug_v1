@@ -860,3 +860,61 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
     .request .con_wrap .btn_copy { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* 견적 계산기 — White Gallery */
+.quote-calculator .sec_con { padding: 22px; }
+.quote-intro { text-align: center; color: var(--g600); font-size: 15px; }
+.quote-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.quote-settings { display: grid; gap: 16px; min-width: 0; }
+.quote-calculator .quote-group { min-width: 0; padding: 12px; border: 1px solid var(--gallery-line); margin: 0; overflow: visible; }
+.quote-legend { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 6px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 800; }
+.quote-legend::before { content: ""; width: 4px; height: 14px; background: var(--yellow); border-radius: 2px; }
+.quote-base-options, .quote-addons { display: grid; gap: 7px; }
+.quote-choice { display: flex; align-items: center; gap: 9px; padding: 9px 10px; min-width: 0; background: #fff; color: var(--gallery-ink); border: 1px solid var(--gallery-line); border-radius: 8px; cursor: pointer; }
+.quote-choice:hover { border-color: var(--navy); }
+.quote-choice:has(input:checked) { border-color: var(--navy); background: #edf1f7; }
+.quote-choice input[type=radio], .quote-choice input[type=checkbox] { accent-color: var(--navy); width: 17px; height: 17px; flex: 0 0 17px; margin: 0; cursor: pointer; }
+.quote-choice-name { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 1.45; font-weight: 600; overflow-wrap: anywhere; }
+.quote-choice-price { color: var(--navy); font-size: 13px; font-weight: 800; flex: 0 0 auto; white-space: nowrap; }
+.quote-choice.is-included { background: #f3f5f8; cursor: default; color: var(--g600); }
+.quote-choice.is-included input { cursor: default; }
+.quote-choice.is-included .quote-choice-price { color: #72591c; font-size: 11px; background: #fff1c4; padding: 2px 6px; border-radius: 4px; }
+.quote-quantity { display: flex; align-items: center; gap: 4px; font-size: 12px; }
+.quote-quantity input { width: 54px; padding: 5px 3px; border-radius: 6px; border: 1px solid var(--gallery-line); text-align: center; background: white; color: var(--navy); font: inherit; }
+.quote-quantity input:disabled { background: #e9eef5; }
+.quote-help, .quote-includes { font-size: 12px; color: var(--g600); margin: 10px 0 0; line-height: 1.55; }
+.quote-includes { padding: 10px; border-left: 3px solid var(--yellow); color: var(--navy); background: #f3f5f8; border-radius: 4px; }
+.quote-includes[hidden] { display: none; }
+.quote-summary { padding: 20px; background: var(--navy); border-radius: 12px; color: white; min-width: 0; }
+.quote-summary h4 { font-size: 19px; font-weight: 800; margin: 0 0 17px; }
+.quote-total-label { font-size: 13px; color: #dce5f0; }
+.quote-total { display: block; font-size: clamp(23px, 3vw, 32px); font-weight: 800; color: var(--yellow); line-height: 1.45; overflow-wrap: anywhere; margin-bottom: 15px; }
+.quote-breakdown { border-top: 1px solid #ffffff40; border-bottom: 1px solid #ffffff40; padding: 10px 0; margin: 0; display: grid; gap: 7px; }
+.quote-breakdown li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; }
+.quote-breakdown li span:first-child { overflow-wrap: anywhere; min-width: 0; }
+.quote-breakdown li span:last-child { white-space: nowrap; flex: 0 0 auto; color: #fff; font-weight: 700; }
+.quote-note { color: #dce5f0; font-size: 12px; line-height: 1.6; margin: 12px 0 18px; }
+.quote-message-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+#quote-message { display: block; width: 100%; min-width: 0; resize: vertical; padding: 10px; box-sizing: border-box; background: #fff; border: 1px solid var(--gallery-line); border-radius: 8px; font: inherit; font-size: 12px; line-height: 1.6; color: var(--navy); }
+.quote-copy, .quote-reset { width: 100%; padding: 12px 8px; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; }
+.quote-copy { border: 0; background: var(--yellow); color: var(--navy); margin-top: 12px; }
+.quote-copy:hover { background: #ffe080; }
+.quote-copy:disabled { opacity: .5; cursor: default; }
+.quote-reset { border: 1px solid #ffffff50; background: transparent; color: #fff; margin-top: 8px; }
+.quote-status { color: #fff; margin-top: 8px; font-size: 12px; text-align: center; }
+.quote-status:empty { display: none; }
+@media (max-width: 780px) {
+    .quote-calculator .sec_con { padding: 12px; }
+    .quote-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .quote-intro { font-size: 13px; }
+    .quote-summary { padding: 16px; }
+    .quote-choice { padding: 9px 7px; gap: 6px; }
+    .quote-choice-name { font-size: 13px; }
+    .quote-choice-price { font-size: 12px; }
+    .quote-quantity input { width: 43px; }
+}
+@media (max-width: 380px) {
+    .quote-choice.has-quantity { flex-wrap: wrap; }
+    .quote-choice.has-quantity .quote-choice-name { flex: 1 1 62%; }
+    .quote-choice.has-quantity .quote-quantity { margin-left: 23px; }
+}
