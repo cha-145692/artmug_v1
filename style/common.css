@@ -1,5 +1,7 @@
 @charset "UTF-8";
 
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap");
+
 /* 단청 커미션 사이트 — 전체 스타일 (index.html에서 분리) */
 
 /* =========================================================
@@ -243,7 +245,7 @@ section .con_wrap .con {
 .price_li li p.num {
     padding-left: 10px;
     color:var(--p700);
-    font-family:'SUIT-B';
+    font-family: var(--font);
 }
 
 .price_li li p.num span {
@@ -700,7 +702,7 @@ nav .nav_li li button {
 .fullbody_sale_price del,
 .fullbody_sale_price strong{
     font-size:16px;
-    font-family:'SUIT-B';
+    font-family: var(--font);
     font-weight:normal;
 }
 
@@ -1696,11 +1698,11 @@ nav .nav_li li button {
     --g100: #f8f9fb; --g200: #f3f5f8; --g300: #dfe5ed;
     --g400: #758196; --g500: #637187; --g600: #536178;
     --g700: #354154; --g800: #26364c; --g900: #192c4b;
-    --font: "SUIT", "Suit-R", "Malgun Gothic", sans-serif;
+    --font: "Noto Sans KR", "Suit-R", "Malgun Gothic", sans-serif;
 }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--gallery-bg); color: var(--gallery-ink); }
-body, body * { font-family: "SUIT", "Suit-R", "Malgun Gothic", sans-serif; }
+body, body * { font-family: var(--font); }
 .mona { font-family: var(--font); }
 #container { width: 100%; max-width: 1060px; background: white; padding: 38px 30px 70px; box-sizing: border-box; overflow: visible; }
 img { max-width: 100%; }
@@ -2209,11 +2211,12 @@ section .con_wrap:not(.package_full),
 }
 #price .price_li > li > .txt {
     min-width: 0;
+    padding-left: 6px;
     overflow-wrap: anywhere;
 }
 #price .price_li > li > .caption {
     grid-column: 1 / -1;
-    padding-left: 0;
+    padding-left: 6px;
 }
 #price .price_li > li > .num {
     display: flex;
