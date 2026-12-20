@@ -1683,7 +1683,7 @@ nav .nav_li li button {
     --navy: #192c4b;
     --yellow: #f5cc49;
     --sale-yellow: #ffc107;
-    --gallery-shadow: 0 5px 18px rgba(25, 44, 75, .08);
+    --gallery-shadow: 0 2px 7px rgba(25, 44, 75, .06);
     --gallery-card-line: #edf0f4;
     --gallery-bg: #ffffff;
     --gallery-card: #f3f5f8;
@@ -1887,7 +1887,7 @@ em { background: #fff1c4; color: var(--navy); }
 .request .con_wrap .btn_copy { margin: 20px 0 0; width: 100%; background: var(--yellow); border: 0; color: var(--navy); border-radius: 8px; padding: 14px; font-size: 16px; }
 .request .con_wrap .btn_copy:hover { background: #efbf35; }
 @media (max-width: 780px) {
-    #container { padding: 24px 16px 46px; }
+    #container { padding: 24px 8px 46px; }
     .gallery-header { padding: 18px 12px; }
 
 
@@ -1900,12 +1900,12 @@ em { background: #fff1c4; color: var(--navy); }
     section .sec_tit { font-size: 21px; gap: 10px; margin-bottom: 18px; }
     section .sec_tit .gallery-english { font-size: 10px; }
     section .sec_tit .gallery-heading-label::after { margin-top: 8px; }
-    section .sec_con, .portfolio .sec_con { padding: 12px; gap: 12px; }
-    section .con_wrap .con_tt { margin: 0 12px; padding: 12px 0 0; font-size: 16px; }
+    section .sec_con, .portfolio .sec_con { padding: 12px 6px; gap: 12px; }
+    section .con_wrap .con_tt { margin: 0 8px; padding: 12px 0 0; font-size: 16px; }
     .price .package_full > .con_tt { margin: 0; padding: 12px 0 0; }
     .con_tt .heading-tab, .quote-legend .heading-tab { padding: 6px 12px; }
-    section .con_wrap .con { padding: 12px; }
-    .reservation .sec_con { padding: 12px; gap: 8px; }
+    section .con_wrap .con { padding: 12px 8px; }
+    .reservation .sec_con { padding: 12px 6px; gap: 8px; }
     .reserve_slots { gap: 5px; }
     .reserve_slots li { padding: 9px 2px; }
     .reserve_slots .month { font-size: 12px; }
@@ -1918,14 +1918,17 @@ em { background: #fff1c4; color: var(--navy); }
     .portfolio .sl_portfolio .desc .tit { font-size: 16px; }
     .portfolio .sl_portfolio .desc p { font-size: 12px; }
     .sale-models .sec_con, .partner .sec_con, .price .sec_con { padding: 0; }
-    .sample .sec_con, .sample .con_wrap .sample_li { padding: 12px; }
+    .sale-models .sale_card { padding: 6px; }
+    .live-demo .ld-card { padding: 14px 10px; }
+    .sample .sec_con { padding: 4px 0; }
+    .sample .con_wrap .sample_li { padding: 8px; }
     .sample .sample_li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
     .sample .face .sample_li { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .sample .sample_li li, .sample .face .sample_li li { width: 100%; }
     .sample .sample_li img { width: 100%; }
     .price .sec_con { flex-direction: column; }
     .price .sec_con > .con_wrap { flex: 0 0 auto; width: 100%; }
-    .price .package_full .package_special { padding: 16px; }
+    .price .package_full .package_special { padding: 16px 10px; }
     .price .package_name { font-size: 20px; }
     .price .package_copy { font-size: 13px; }
     .price .package_price del { font-size: 13px; }
@@ -1935,8 +1938,8 @@ em { background: #fff1c4; color: var(--navy); }
     .process .process_li { gap: 9px 22px; }
     .process .process_li li { padding: 6px 9px; font-size: 12px; }
     .process .process_li li::before { font-size: 13px; left: calc(100% + 4px); }
-    .partner_card_grid { gap: 12px; }
-    .partner_card_body { padding: 12px; }
+    .partner_card_grid { gap: 8px; }
+    .partner_card_body { padding: 12px 8px; }
     .request .con_wrap { padding: 12px; }
     .request .con_wrap .request_txt { font-size: 13px; }
     .request .con_wrap .btn_copy { font-size: 14px; }
@@ -1986,10 +1989,11 @@ em { background: #fff1c4; color: var(--navy); }
 .quote-status { color: var(--navy); margin-top: 8px; font-size: 12px; text-align: center; }
 .quote-status:empty { display: none; }
 @media (max-width: 780px) {
-    .quote-calculator .sec_con { padding: 12px; }
+    .quote-calculator .sec_con { padding: 8px 0; }
+    .quote-calculator .quote-group { padding: 12px 8px; }
     .quote-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .quote-intro { font-size: 13px; }
-    .quote-summary { padding: 16px; }
+    .quote-summary { padding: 16px 10px; }
     .quote-choice { padding: 9px 7px; gap: 6px; }
     .quote-choice-name { font-size: 13px; }
     .quote-choice-price { font-size: 12px; }
@@ -2049,8 +2053,8 @@ em { background: #fff1c4; color: var(--navy); }
 .sd-commission-link span { color: var(--navy); font-size: 17px; }
 .sd-commission-link:hover { background: #efbf35; }
 @media (max-width: 780px) {
-    .sd-commission .sec_con { padding: 12px; }
-    .sd-commission-card { padding: 18px 12px; }
+    .sd-commission .sec_con { padding: 8px 0; }
+    .sd-commission-card { padding: 18px 8px; }
     .sd-commission-card p { font-size: 13px; }
     .sd-commission-link { width: 100%; padding: 12px 8px; font-size: 14px; }
 }
