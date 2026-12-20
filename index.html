@@ -1231,7 +1231,7 @@ if(motion&&typeof motion.update==='function'){
         const notice = [minimum ? '~ 표시 옵션은 최소 금액입니다.' : '',unknown ? '기타 문의 옵션은 합계에 포함되지 않습니다.' : '','실제 금액은 PSD와 세부 옵션 확인 후 확정됩니다.'].filter(Boolean).join(' ');
         $('quote-price-note').textContent=notice;
         $('quote-message').value=[
-            '[단청 커미션 의뢰서]',
+            '[단청 리깅 커미션 의뢰서]',
             '', ...applicantLines(applicant),
             '', '[신청 타입 / 패키지]', base.name+' : '+priceText(base),
             ...(pack ? ['포함 구성: '+pack.note] : []),
