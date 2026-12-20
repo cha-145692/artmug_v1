@@ -762,13 +762,16 @@ section .con_wrap .con_tt::before { content: ""; display: block; flex: 0 0 4px; 
 .ld-msg { color: var(--g600); }
 .ld-buttons button { border-color: var(--gallery-line); background: white; color: var(--navy); }
 .ld-buttons button.on, .ld-buttons button:hover { background: var(--navy); border-color: var(--navy); color: white; }
-/* Sample grid: 3 columns on desktop, 1 on mobile except Face. */
+/* Sample images: preserve original image widths on desktop and wrap naturally. */
+.sample .sec_con { padding: 14px; }
+.sample .con_wrap .sample_li { padding: 12px; }
 .sample .sample_li {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start; justify-content: stretch; gap: 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;
 }
-.sample .sample_li li, .sample .face .sample_li li { width: 100%; min-width: 0; margin: 0; }
-.sample .sample_li img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 6px; }
+.sample .sample_li li, .sample .face .sample_li li {
+    flex: 0 1 auto; width: auto; min-width: 0; max-width: 100%; margin: 0;
+}
+.sample .sample_li img { display: block; width: auto; max-width: 100%; height: auto; border-radius: 6px; }
 .price .sec_con { flex-direction: row; gap: 14px; flex-wrap: wrap; background: transparent; padding: 0; }
 .price .sec_con > .con_wrap { flex: 1 1 calc(50% - 7px); background: var(--gallery-card); border: 0; }
 .price .sec_con > .con_wrap .con_tt { background: var(--navy); color: #fff; }
@@ -834,8 +837,11 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
     .portfolio .sl_portfolio .desc .tit { font-size: 16px; }
     .portfolio .sl_portfolio .desc p { font-size: 12px; }
     .sale-models .sec_con, .partner .sec_con, .price .sec_con { padding: 0; }
-    .sample .sample_li { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    .sample .sec_con, .sample .con_wrap .sample_li { padding: 12px; }
+    .sample .sample_li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
     .sample .face .sample_li { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sample .sample_li li, .sample .face .sample_li li { width: 100%; }
+    .sample .sample_li img { width: 100%; }
     .price .sec_con { flex-direction: column; }
     .price .sec_con > .con_wrap { flex: 0 0 auto; width: 100%; }
     .price .package_full .package_special { padding: 16px; }
