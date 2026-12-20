@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/monas.css">
-        <link rel="stylesheet" href="./style/common.css?v=17">
+        <link rel="stylesheet" href="./style/common.css?v=19">
     </head>
     <body>
         <header class="gallery-header">
@@ -1114,6 +1114,24 @@ if(motion&&typeof motion.update==='function'){
             breakpoints: { 600: { slidesPerView: 2 }, 1000: { slidesPerView: 2, spaceBetween: 20 } }
         });
     });
+</script>
+<script>
+// 추천 패키지의 정가와 판매가에서 할인 금액을 자동 계산합니다.
+document.querySelectorAll('.price .package_price').forEach(function(price) {
+    const regular = price.querySelector('del');
+    const sale = price.querySelector('strong');
+    if (!regular || !sale) return;
+    const amount = text => {
+        const digits = text.trim().match(/\d[\d,]*/);
+        return digits ? Number(digits[0].replace(/,/g, '')) : NaN;
+    };
+    const savings = amount(regular.textContent) - amount(sale.textContent);
+    if (!Number.isFinite(savings) || savings <= 0) return;
+    const badge = document.createElement('span');
+    badge.className = 'package_savings';
+    badge.textContent = savings.toLocaleString('ko-KR') + '원 할인';
+    price.append(badge);
+});
 </script>
 <script id="quote-calculator-script">
 (function () {
