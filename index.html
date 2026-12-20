@@ -911,205 +911,7 @@
                 </section>
                 <!-- // SD 고정틀 커미션 -->
 
-
-
-            </div>
-
-
-        <script>    // 포트폴리오 리스트 노출
-
-const portfolio = document.querySelector('.sl_portfolio');
-const slides = portfolio.querySelectorAll('.swiper-slide');
-const thumb_wrap = document.querySelector('.sl_portfolio_thumb .swiper-wrapper');
-
-// 드래그 가능한 썸네일을 먼저 렌더링하고, 클릭할 때만 YouTube 플레이어 생성.
-const sliderVideoStops = new Map();
-function stopSliderVideos(root) {
-    sliderVideoStops.forEach(function(stop, video) {
-        if (!root || root.contains(video)) stop();
-    });
-}
-function mountSliderVideo(video, title, playClass) {
-    const code = video.dataset.code;
-    if (!/^[A-Za-z0-9_-]{11}$/.test(code)) return;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'slider-video-trigger';
-    button.setAttribute('aria-label', title + ' 재생');
-    const img = document.createElement('img');
-    img.src = 'https://i.ytimg.com/vi/' + code + '/hqdefault.jpg';
-    img.alt = title + ' 썸네일';
-    img.loading = 'lazy';
-    img.draggable = false;
-    const play = document.createElement('span');
-    play.className = playClass;
-    play.setAttribute('aria-hidden', 'true');
-    play.textContent = '▶';
-    button.append(img, play);
-    video.replaceChildren(button);
-
-    // iframe 자체를 제거하여 슬라이드 밖에서 영상과 소리가 계속 재생되지 않도록 함.
-    sliderVideoStops.set(video, function() {
-        if (video.querySelector('iframe')) video.replaceChildren(button);
-        video.classList.remove('is-playing');
-    });
-
-    button.addEventListener('click', function(event) {
-        const swiper = video.closest('.swiper')?.swiper;
-        if (event.defaultPrevented || swiper?.allowClick === false) return;
-        stopSliderVideos();
-        const iframe = document.createElement('iframe');
-        iframe.src = 'https://www.youtube.com/embed/' + code + '?autoplay=1&playsinline=1';
-        iframe.title = title;
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-        iframe.allowFullscreen = true;
-        video.replaceChildren(iframe);
-        video.classList.add('is-playing');
-    });
-}
-
-slides.forEach(function(slide){
-    const video = slide.querySelector('.video');
-    if (!video) return;
-    mountSliderVideo(video, slide.querySelector('.tit')?.textContent.trim() || 'Live2D Showcase', 'portfolio-play');
-});
-
-let thumbs_html = '';
-
-slides.forEach(function(slide){
-    const code = slide.querySelector('.video').dataset.code;
-
-    thumbs_html += `
-        <div class="swiper-slide">
-            <div class="video">
-                <img src="https://img.youtube.com/vi/${code}/0.jpg" alt="" draggable="false">
-            </div>
-        </div>
-    `;
-});
-
-thumb_wrap.innerHTML = thumbs_html;
-
-
-
-
-
-var num = 0;
-setInterval(function () {
-    
-    document.querySelectorAll('.rolling').forEach(function (rolling, index) {
-        const liList = rolling.querySelectorAll('li');
-        const max = liList.length;
-
-        liList.forEach(function (li) {
-            li.classList.remove('on');
-        });
-
-
-        if (liList[num]) {
-            liList[num].classList.add('on');
-        }
-
-        num++;
-
-        if (num === max) num = 0;
-
-    });
-
-}, 1000);
-
-
-
-document.addEventListener('DOMContentLoaded', function(){
-
-    var sl_portfolio_thumb = new Swiper(".sl_portfolio_thumb", {
-        spaceBetween: 10,
-        slidesPerView: 4,
-        freeMode: true,
-        watchSlidesProgress: true,
-        draggable:true,
-        
-
-        breakpoints:{
-            780:{
-                spaceBetween: 20,
-            }
-        }
-    });
-
-    var sl_portfolio = new Swiper(".sl_portfolio", {
-        spaceBetween: 10,
-        navigation: {
-            nextEl: ".sl_portfolio .btn .next",
-            prevEl: ".sl_portfolio .btn .prev",
-        },
-        thumbs: {
-            swiper: sl_portfolio_thumb,
-        },
-        effect: 'slide',
-        slidesPerView: 1,
-        allowTouchMove: true,
-        simulateTouch: true,
-        grabCursor: true,
-        on: {
-            slideChange: function () { stopSliderVideos(portfolio); }
-        },
-    });
-
-})
-
-</script>
-        <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
-
-        <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
-
-        <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
-
-        <script>(async()=>{const stage=document.getElementById('ld-stage'),msg=document.getElementById('ld-msg');const url='./live2d/models/goyounghee/고영희.model3.json';const fail=(a,b='')=>{msg.textContent=a;if(b){let t=document.createElement('small');t.textContent=b;msg.appendChild(t)}};try{let r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);let j=await r.json();if(!j.FileReferences?.Moc)throw Error('Moc 경로 없음')}catch(e){fail('모델 파일을 찾지 못했습니다.',url+' — '+e.message);return}if(!window.Live2DCubismCore){fail('Live2D Core를 불러오지 못했습니다.','공식 Cubism Core 스크립트의 네트워크 연결을 확인해 주세요.');return}if(!window.PIXI?.live2d){fail('Live2D 라이브러리를 불러오지 못했습니다.');return}try{let app=new PIXI.Application({resizeTo:stage,backgroundAlpha:0,autoDensity:true,resolution:Math.min(devicePixelRatio||1,2)});stage.appendChild(app.view);let model=await PIXI.live2d.Live2DModel.from(url,{autoInteract:false});app.stage.addChild(model);model.anchor.set(.5);msg.style.display='none';let view='full',axis='xy',tx=0,ty=0,tz=0,cx=0,cy=0,cz=0;const baseW=model.width,baseH=model.height;function layout(){let w=stage.clientWidth,h=stage.clientHeight,fit=Math.min(w/baseW,h/baseH)*.88;model.scale.set(fit*(view==='face'?2.9:1));model.position.set(w/2,h/2+(view==='face'?h*.5:0))}layout();new ResizeObserver(()=>{app.renderer.resize(stage.clientWidth,stage.clientHeight);layout()}).observe(stage);function move(e){let r=stage.getBoundingClientRect();tx=Math.max(-1,Math.min(1,2*(e.clientX-r.left)/r.width-1));ty=Math.max(-1,Math.min(1,2*(e.clientY-r.top)/r.height-1));if(axis==='z'){tz=tx;tx=ty=0}else{tz=0}}stage.addEventListener('pointermove',move);stage.addEventListener('pointerdown',move);stage.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tx=ty=tz=0});// 마우스/터치 추적: 모션이 얼굴 각도를 덮어쓰지 않도록 모션 적용 직후에 파라미터를 설정한다.
-const internal=model.internalModel;
-const motion=internal?.motionManager;
-// VTube Studio의 자동 호흡을 웹 체험존에서도 재현한다.
-// ParamBreath는 일반적으로 0~1 범위이며, 물리 계산 전에 갱신해야 꼬리 물리에 전달된다.
-const breathStart=performance.now();
-const applyBreath=()=>{const core=internal?.coreModel;if(!core)return;
-  const seconds=(performance.now()-breathStart)/1000;
-  const breath=(Math.sin(seconds*Math.PI*2/3.8)+1)*.5;
-  try{core.setParameterValueById('ParamBreath',breath)}catch(e){console.warn('Live2D breath:',e)}
-};
-const smoothTracking=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;cz+=(tz-cz)*.12};
-const applyTracking=()=>{const core=internal?.coreModel;if(!core)return;for(const [id,val] of [['ParamAngleX',cx*30],['ParamAngleY',-cy*30],['ParamAngleZ',cz*30],['ParamBodyAngleX',cx*8],['ParamBodyAngleY',-cy*5],['ParamBodyAngleZ',cz*10],['ParamEyeBallX',cx],['ParamEyeBallY',-cy]]){try{core.setParameterValueById(id,val)}catch(e){console.warn('Live2D parameter:',id,e)}}};
-if(motion&&typeof motion.update==='function'){
- const originalMotionUpdate=motion.update;
- motion.update=function(...args){const result=originalMotionUpdate.apply(this,args);smoothTracking();applyTracking();applyBreath();return result};
-}else if(internal?.on){
- // 모션 매니저가 없는 모델에 대한 대체 처리
- internal.on('beforeModelUpdate',()=>{smoothTracking();applyTracking();applyBreath()});
-}else{
- app.ticker.add(()=>{smoothTracking();applyTracking();applyBreath()});
-}document.querySelectorAll('[data-ld-axis]').forEach(b=>b.addEventListener('click',()=>{axis=b.dataset.ldAxis;tx=ty=tz=0;document.querySelectorAll('[data-ld-axis]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('ld-control-help').textContent=axis==='xy'?'XY축: 마우스 이동 · 모바일: 터치로 얼굴 방향 조절':'Z축: 좌우로 마우스 이동 · 모바일: 좌우 터치로 고개 기울이기'}));document.querySelectorAll('[data-ld-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.ldView;document.querySelectorAll('[data-ld-view]').forEach(x=>x.classList.toggle('on',x===b));layout()}));document.getElementById('ld-reset').addEventListener('click',()=>{tx=ty=tz=cx=cy=cz=0;document.querySelector('[data-ld-axis="xy"]').click();document.querySelector('[data-ld-view="full"]').click()})}catch(e){console.error(e);fail('모델을 불러오지 못했습니다.',e.message)}})();</script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const section = document.querySelector('.sale-models');
-        if (!section) return;
-        section.querySelectorAll('.sale_video').forEach(function (video) {
-            mountSliderVideo(video, 'Live2D 판매 모델 쇼케이스', 'sale_play');
-        });
-        new Swiper(section.querySelector('.sale_swiper'), {
-            slidesPerView: 1,
-            spaceBetween: 16,
-            watchOverflow: true,
-            grabCursor: true,
-            allowTouchMove: true,
-            simulateTouch: true,
-            on: {
-                slideChange: function () { stopSliderVideos(section); }
-            },
-            navigation: { prevEl: section.querySelector('.sale_prev'), nextEl: section.querySelector('.sale_next') },
-            pagination: { el: section.querySelector('.sale_pagination'), clickable: true },
-            breakpoints: { 600: { slidesPerView: 2 }, 1000: { slidesPerView: 2, spaceBetween: 20 } }
-        });
-    });
-</script>
+                <!-- 외부 영상 및 Live2D 라이브러리와 독립적으로 실행 -->
 <script>
 // 추천 패키지의 정가와 판매가에서 할인 금액을 자동 계산합니다.
 document.querySelectorAll('.price .package_price').forEach(function(price) {
@@ -1124,11 +926,7 @@ document.querySelectorAll('.price .package_price').forEach(function(price) {
     if (!Number.isFinite(savings) || savings <= 0) return;
     const badge = document.createElement('span');
     badge.className = 'package_savings';
-<<<<<<< HEAD
     badge.textContent = '￦' + savings.toLocaleString('ko-KR') + ' 할인';
-=======
-    badge.textContent = savings.toLocaleString('ko-KR') + ' ￦ 할인';
->>>>>>> 21a432387878f8907d8fc7531084212bf306def7
     price.append(badge);
 });
 </script>
@@ -1139,11 +937,7 @@ document.querySelectorAll('.price .package_price').forEach(function(price) {
     if (!root) return;
     const $ = id => document.getElementById(id);
     const form = $('quote-form'), copyButton = $('quote-copy');
-<<<<<<< HEAD
     const money = amount => '￦' + amount.toLocaleString('ko-KR');
-=======
-    const money = amount => amount.toLocaleString('ko-KR') + '￦';
->>>>>>> 21a432387878f8907d8fc7531084212bf306def7
     // Read the visible current prices rather than keeping a duplicate price list.
     function parsePrice(text) {
         const matches = String(text).match(/\d[\d,]*/g);
@@ -1363,5 +1157,208 @@ document.querySelectorAll('.price .package_price').forEach(function(price) {
     });
 })();
 </script>
+
+
+
+            </div>
+
+
+        <script>    // 포트폴리오 리스트 노출
+
+const portfolio = document.querySelector('.sl_portfolio');
+const slides = portfolio.querySelectorAll('.swiper-slide');
+const thumb_wrap = document.querySelector('.sl_portfolio_thumb .swiper-wrapper');
+
+// 드래그 가능한 썸네일을 먼저 렌더링하고, 클릭할 때만 YouTube 플레이어 생성.
+const sliderVideoStops = new Map();
+function stopSliderVideos(root) {
+    sliderVideoStops.forEach(function(stop, video) {
+        if (!root || root.contains(video)) stop();
+    });
+}
+function mountSliderVideo(video, title, playClass) {
+    const code = video.dataset.code;
+    if (!/^[A-Za-z0-9_-]{11}$/.test(code)) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'slider-video-trigger';
+    button.setAttribute('aria-label', title + ' 재생');
+    const img = document.createElement('img');
+    img.src = 'https://i.ytimg.com/vi/' + code + '/hqdefault.jpg';
+    img.alt = title + ' 썸네일';
+    img.loading = 'lazy';
+    img.draggable = false;
+    const play = document.createElement('span');
+    play.className = playClass;
+    play.setAttribute('aria-hidden', 'true');
+    play.textContent = '▶';
+    button.append(img, play);
+    video.replaceChildren(button);
+
+    // iframe 자체를 제거하여 슬라이드 밖에서 영상과 소리가 계속 재생되지 않도록 함.
+    sliderVideoStops.set(video, function() {
+        if (video.querySelector('iframe')) video.replaceChildren(button);
+        video.classList.remove('is-playing');
+    });
+
+    button.addEventListener('click', function(event) {
+        const swiper = video.closest('.swiper')?.swiper;
+        if (event.defaultPrevented || swiper?.allowClick === false) return;
+        stopSliderVideos();
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube.com/embed/' + code + '?autoplay=1&playsinline=1';
+        iframe.title = title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+        iframe.allowFullscreen = true;
+        video.replaceChildren(iframe);
+        video.classList.add('is-playing');
+    });
+}
+
+slides.forEach(function(slide){
+    const video = slide.querySelector('.video');
+    if (!video) return;
+    mountSliderVideo(video, slide.querySelector('.tit')?.textContent.trim() || 'Live2D Showcase', 'portfolio-play');
+});
+
+let thumbs_html = '';
+
+slides.forEach(function(slide){
+    const code = slide.querySelector('.video').dataset.code;
+
+    thumbs_html += `
+        <div class="swiper-slide">
+            <div class="video">
+                <img src="https://img.youtube.com/vi/${code}/0.jpg" alt="" draggable="false">
+            </div>
+        </div>
+    `;
+});
+
+thumb_wrap.innerHTML = thumbs_html;
+
+
+
+
+
+var num = 0;
+setInterval(function () {
+    
+    document.querySelectorAll('.rolling').forEach(function (rolling, index) {
+        const liList = rolling.querySelectorAll('li');
+        const max = liList.length;
+
+        liList.forEach(function (li) {
+            li.classList.remove('on');
+        });
+
+
+        if (liList[num]) {
+            liList[num].classList.add('on');
+        }
+
+        num++;
+
+        if (num === max) num = 0;
+
+    });
+
+}, 1000);
+
+
+
+document.addEventListener('DOMContentLoaded', function(){
+
+    var sl_portfolio_thumb = new Swiper(".sl_portfolio_thumb", {
+        spaceBetween: 10,
+        slidesPerView: 4,
+        freeMode: true,
+        watchSlidesProgress: true,
+        draggable:true,
+        
+
+        breakpoints:{
+            780:{
+                spaceBetween: 20,
+            }
+        }
+    });
+
+    var sl_portfolio = new Swiper(".sl_portfolio", {
+        spaceBetween: 10,
+        navigation: {
+            nextEl: ".sl_portfolio .btn .next",
+            prevEl: ".sl_portfolio .btn .prev",
+        },
+        thumbs: {
+            swiper: sl_portfolio_thumb,
+        },
+        effect: 'slide',
+        slidesPerView: 1,
+        allowTouchMove: true,
+        simulateTouch: true,
+        grabCursor: true,
+        on: {
+            slideChange: function () { stopSliderVideos(portfolio); }
+        },
+    });
+
+})
+
+</script>
+        <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+
+        <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+
+        <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+
+        <script>(async()=>{const stage=document.getElementById('ld-stage'),msg=document.getElementById('ld-msg');const url='./live2d/models/goyounghee/고영희.model3.json';const fail=(a,b='')=>{msg.textContent=a;if(b){let t=document.createElement('small');t.textContent=b;msg.appendChild(t)}};try{let r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);let j=await r.json();if(!j.FileReferences?.Moc)throw Error('Moc 경로 없음')}catch(e){fail('모델 파일을 찾지 못했습니다.',url+' — '+e.message);return}if(!window.Live2DCubismCore){fail('Live2D Core를 불러오지 못했습니다.','공식 Cubism Core 스크립트의 네트워크 연결을 확인해 주세요.');return}if(!window.PIXI?.live2d){fail('Live2D 라이브러리를 불러오지 못했습니다.');return}try{let app=new PIXI.Application({resizeTo:stage,backgroundAlpha:0,autoDensity:true,resolution:Math.min(devicePixelRatio||1,2)});stage.appendChild(app.view);let model=await PIXI.live2d.Live2DModel.from(url,{autoInteract:false});app.stage.addChild(model);model.anchor.set(.5);msg.style.display='none';let view='full',axis='xy',tx=0,ty=0,tz=0,cx=0,cy=0,cz=0;const baseW=model.width,baseH=model.height;function layout(){let w=stage.clientWidth,h=stage.clientHeight,fit=Math.min(w/baseW,h/baseH)*.88;model.scale.set(fit*(view==='face'?2.9:1));model.position.set(w/2,h/2+(view==='face'?h*.5:0))}layout();new ResizeObserver(()=>{app.renderer.resize(stage.clientWidth,stage.clientHeight);layout()}).observe(stage);function move(e){let r=stage.getBoundingClientRect();tx=Math.max(-1,Math.min(1,2*(e.clientX-r.left)/r.width-1));ty=Math.max(-1,Math.min(1,2*(e.clientY-r.top)/r.height-1));if(axis==='z'){tz=tx;tx=ty=0}else{tz=0}}stage.addEventListener('pointermove',move);stage.addEventListener('pointerdown',move);stage.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tx=ty=tz=0});// 마우스/터치 추적: 모션이 얼굴 각도를 덮어쓰지 않도록 모션 적용 직후에 파라미터를 설정한다.
+const internal=model.internalModel;
+const motion=internal?.motionManager;
+// VTube Studio의 자동 호흡을 웹 체험존에서도 재현한다.
+// ParamBreath는 일반적으로 0~1 범위이며, 물리 계산 전에 갱신해야 꼬리 물리에 전달된다.
+const breathStart=performance.now();
+const applyBreath=()=>{const core=internal?.coreModel;if(!core)return;
+  const seconds=(performance.now()-breathStart)/1000;
+  const breath=(Math.sin(seconds*Math.PI*2/3.8)+1)*.5;
+  try{core.setParameterValueById('ParamBreath',breath)}catch(e){console.warn('Live2D breath:',e)}
+};
+const smoothTracking=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;cz+=(tz-cz)*.12};
+const applyTracking=()=>{const core=internal?.coreModel;if(!core)return;for(const [id,val] of [['ParamAngleX',cx*30],['ParamAngleY',-cy*30],['ParamAngleZ',cz*30],['ParamBodyAngleX',cx*8],['ParamBodyAngleY',-cy*5],['ParamBodyAngleZ',cz*10],['ParamEyeBallX',cx],['ParamEyeBallY',-cy]]){try{core.setParameterValueById(id,val)}catch(e){console.warn('Live2D parameter:',id,e)}}};
+if(motion&&typeof motion.update==='function'){
+ const originalMotionUpdate=motion.update;
+ motion.update=function(...args){const result=originalMotionUpdate.apply(this,args);smoothTracking();applyTracking();applyBreath();return result};
+}else if(internal?.on){
+ // 모션 매니저가 없는 모델에 대한 대체 처리
+ internal.on('beforeModelUpdate',()=>{smoothTracking();applyTracking();applyBreath()});
+}else{
+ app.ticker.add(()=>{smoothTracking();applyTracking();applyBreath()});
+}document.querySelectorAll('[data-ld-axis]').forEach(b=>b.addEventListener('click',()=>{axis=b.dataset.ldAxis;tx=ty=tz=0;document.querySelectorAll('[data-ld-axis]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('ld-control-help').textContent=axis==='xy'?'XY축: 마우스 이동 · 모바일: 터치로 얼굴 방향 조절':'Z축: 좌우로 마우스 이동 · 모바일: 좌우 터치로 고개 기울이기'}));document.querySelectorAll('[data-ld-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.ldView;document.querySelectorAll('[data-ld-view]').forEach(x=>x.classList.toggle('on',x===b));layout()}));document.getElementById('ld-reset').addEventListener('click',()=>{tx=ty=tz=cx=cy=cz=0;document.querySelector('[data-ld-axis="xy"]').click();document.querySelector('[data-ld-view="full"]').click()})}catch(e){console.error(e);fail('모델을 불러오지 못했습니다.',e.message)}})();</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const section = document.querySelector('.sale-models');
+        if (!section) return;
+        section.querySelectorAll('.sale_video').forEach(function (video) {
+            mountSliderVideo(video, 'Live2D 판매 모델 쇼케이스', 'sale_play');
+        });
+        new Swiper(section.querySelector('.sale_swiper'), {
+            slidesPerView: 1,
+            spaceBetween: 16,
+            watchOverflow: true,
+            grabCursor: true,
+            allowTouchMove: true,
+            simulateTouch: true,
+            on: {
+                slideChange: function () { stopSliderVideos(section); }
+            },
+            navigation: { prevEl: section.querySelector('.sale_prev'), nextEl: section.querySelector('.sale_next') },
+            pagination: { el: section.querySelector('.sale_pagination'), clickable: true },
+            breakpoints: { 600: { slidesPerView: 2 }, 1000: { slidesPerView: 2, spaceBetween: 20 } }
+        });
+    });
+</script>
+
+
+
 </body>
 </html>
