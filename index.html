@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/monas.css">
-        <link rel="stylesheet" href="./style/common.css?v=16">
+        <link rel="stylesheet" href="./style/common.css?v=17">
     </head>
     <body>
         <header class="gallery-header">
@@ -928,18 +928,56 @@ const portfolio = document.querySelector('.sl_portfolio');
 const slides = portfolio.querySelectorAll('.swiper-slide');
 const thumb_wrap = document.querySelector('.sl_portfolio_thumb .swiper-wrapper');
 
+// 드래그 가능한 썸네일을 먼저 렌더링하고, 클릭할 때만 YouTube 플레이어 생성.
+const sliderVideoStops = new Map();
+function stopSliderVideos(root) {
+    sliderVideoStops.forEach(function(stop, video) {
+        if (!root || root.contains(video)) stop();
+    });
+}
+function mountSliderVideo(video, title, playClass) {
+    const code = video.dataset.code;
+    if (!/^[A-Za-z0-9_-]{11}$/.test(code)) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'slider-video-trigger';
+    button.setAttribute('aria-label', title + ' 재생');
+    const img = document.createElement('img');
+    img.src = 'https://i.ytimg.com/vi/' + code + '/hqdefault.jpg';
+    img.alt = title + ' 썸네일';
+    img.loading = 'lazy';
+    img.draggable = false;
+    const play = document.createElement('span');
+    play.className = playClass;
+    play.setAttribute('aria-hidden', 'true');
+    play.textContent = '▶';
+    button.append(img, play);
+    video.replaceChildren(button);
+
+    // iframe 자체를 제거하여 슬라이드 밖에서 영상과 소리가 계속 재생되지 않도록 함.
+    sliderVideoStops.set(video, function() {
+        if (video.querySelector('iframe')) video.replaceChildren(button);
+        video.classList.remove('is-playing');
+    });
+
+    button.addEventListener('click', function(event) {
+        const swiper = video.closest('.swiper')?.swiper;
+        if (event.defaultPrevented || swiper?.allowClick === false) return;
+        stopSliderVideos();
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube.com/embed/' + code + '?autoplay=1&playsinline=1';
+        iframe.title = title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+        iframe.allowFullscreen = true;
+        video.replaceChildren(iframe);
+        video.classList.add('is-playing');
+    });
+}
+
 slides.forEach(function(slide){
     const video = slide.querySelector('.video');
-    const code = video.dataset.code;
-
-    video.innerHTML = `
-        <iframe 
-            src="https://www.youtube.com/embed/${code}" 
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-        </iframe>
-    `;
+    if (!video) return;
+    mountSliderVideo(video, slide.querySelector('.tit')?.textContent.trim() || 'Live2D Showcase', 'portfolio-play');
 });
 
 let thumbs_html = '';
@@ -950,7 +988,7 @@ slides.forEach(function(slide){
     thumbs_html += `
         <div class="swiper-slide">
             <div class="video">
-                <img src="https://img.youtube.com/vi/${code}/0.jpg">
+                <img src="https://img.youtube.com/vi/${code}/0.jpg" alt="" draggable="false">
             </div>
         </div>
     `;
@@ -1014,8 +1052,14 @@ document.addEventListener('DOMContentLoaded', function(){
         thumbs: {
             swiper: sl_portfolio_thumb,
         },
-        effect:'fade',
-        fadeEffect: { crossFade: true },
+        effect: 'slide',
+        slidesPerView: 1,
+        allowTouchMove: true,
+        simulateTouch: true,
+        grabCursor: true,
+        on: {
+            slideChange: function () { stopSliderVideos(portfolio); }
+        },
     });
 
 })
@@ -1052,34 +1096,20 @@ if(motion&&typeof motion.update==='function'){
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const section = document.querySelector('.sale-models');
+        if (!section) return;
         section.querySelectorAll('.sale_video').forEach(function (video) {
-            const code = video.dataset.code;
-            if (!/^[A-Za-z0-9_-]{11}$/.test(code)) return;
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.setAttribute('aria-label', '쇼케이스 영상 재생');
-            const img = document.createElement('img');
-            img.src = 'https://i.ytimg.com/vi/' + code + '/hqdefault.jpg';
-            img.alt = '쇼케이스 영상 썸네일';
-            img.loading = 'lazy';
-            const play = document.createElement('span');
-            play.className = 'sale_play';
-            play.textContent = '▶';
-            button.append(img, play);
-            video.append(button);
-            button.addEventListener('click', function () {
-                const iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube.com/embed/' + code + '?autoplay=1&playsinline=1';
-                iframe.title = 'Live2D 판매 모델 쇼케이스';
-                iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-                iframe.allowFullscreen = true;
-                video.replaceChildren(iframe);
-            });
+            mountSliderVideo(video, 'Live2D 판매 모델 쇼케이스', 'sale_play');
         });
         new Swiper(section.querySelector('.sale_swiper'), {
             slidesPerView: 1,
             spaceBetween: 16,
             watchOverflow: true,
+            grabCursor: true,
+            allowTouchMove: true,
+            simulateTouch: true,
+            on: {
+                slideChange: function () { stopSliderVideos(section); }
+            },
             navigation: { prevEl: section.querySelector('.sale_prev'), nextEl: section.querySelector('.sale_next') },
             pagination: { el: section.querySelector('.sale_pagination'), clickable: true },
             breakpoints: { 600: { slidesPerView: 2 }, 1000: { slidesPerView: 2, spaceBetween: 20 } }
