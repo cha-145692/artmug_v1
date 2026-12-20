@@ -2309,3 +2309,94 @@ section .con_wrap:not(.package_full),
         align-self: start;
     }
 }
+
+
+/* 기본 옵션: 할인 전/후 가격을 한 줄에 두고 3개 행 높이와 여백을 통일 */
+#price .sec_con > .basic-option-card {
+    align-self: flex-start;
+}
+#price .basic-price-list > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 76px minmax(92px, 18%);
+    grid-template-rows: 1fr;
+    align-items: center;
+    justify-content: initial;
+    column-gap: 8px;
+    row-gap: 0;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+    margin-top: 0;
+    border-bottom: 1px solid var(--gallery-line);
+}
+#price .basic-price-list > li > .txt {
+    grid-column: 1;
+    grid-row: 1;
+    line-height: 1.45;
+    padding-left: 6px;
+}
+/* 가격 컨테이너의 HTML은 유지하여 견적 계산기가 기존과 동일하게 가격을 읽음 */
+#price .basic-price-list > li > .num {
+    display: contents;
+}
+#price .basic-price-list > li > .num > .price-before {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0;
+    white-space: nowrap;
+}
+#price .basic-price-list > li > .num > .price-amount {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    align-self: center;
+    white-space: nowrap;
+}
+#price .basic-option-card .desc {
+    margin: 10px 0 0;
+    padding: 0 6px;
+    line-height: 1.8;
+}
+#price .basic-option-card .base_tags {
+    margin: 12px 0 0;
+    padding: 0 6px;
+    gap: 7px;
+}
+#price .basic-option-card .base_tags li {
+    padding: 7px 12px;
+}
+#price .basic-option-card .base_caption {
+    margin: 8px 0 0;
+    padding: 0 6px;
+    line-height: 1.8;
+}
+@media (max-width: 780px) {
+    #price .basic-price-list > li {
+        grid-template-columns: minmax(0, 1fr) 66px minmax(84px, 18%);
+        column-gap: 5px;
+    }
+    #price .basic-price-list > li > .num > .price-before {
+        font-size: 10px;
+    }
+    #price .basic-option-card .base_tags li {
+        padding: 6px 10px;
+    }
+}
+@media (max-width: 360px) {
+    #price .basic-price-list > li {
+        grid-template-columns: minmax(0, 1fr) 60px minmax(80px, 18%);
+        column-gap: 4px;
+    }
+    #price .basic-price-list > li > .txt {
+        font-size: 12px;
+        padding-left: 4px;
+    }
+    #price .basic-price-list > li > .txt .sale-highlight {
+        font-size: 9px;
+        padding: 2px 4px;
+    }
+}
