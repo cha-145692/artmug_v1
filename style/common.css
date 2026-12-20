@@ -2200,10 +2200,10 @@ section .con_wrap:not(.package_full),
 }
 
 
-/* 가격표: 오른쪽 20%를 가격 열로 사용하고 금액 전체를 왼쪽 정렬 */
+/* 가격표: 오른쪽 18%를 가격 열로 사용하고 금액 전체를 왼쪽 정렬 */
 #price .price_li > li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(100px, 20%);
+    grid-template-columns: minmax(0, 1fr) minmax(92px, 18%);
     align-items: start;
     gap: 4px 12px;
 }
@@ -2248,11 +2248,11 @@ section .con_wrap:not(.package_full),
 /* 견적 계산: 수량 입력 유무에 관계없이 가격 열의 시작 위치를 통일 */
 #quote-calculator .quote-choice {
     display: grid;
-    grid-template-columns: 17px minmax(0, 1fr) minmax(90px, 17%);
+    grid-template-columns: 17px minmax(0, 1fr) minmax(84px, 15%);
     align-items: center;
 }
 #quote-calculator .quote-choice.has-quantity {
-    grid-template-columns: 17px minmax(0, 1fr) max-content minmax(90px, 17%);
+    grid-template-columns: 17px minmax(0, 1fr) max-content minmax(84px, 15%);
 }
 #quote-calculator .quote-choice-price {
     justify-self: start;
@@ -2261,7 +2261,7 @@ section .con_wrap:not(.package_full),
 }
 #quote-calculator .quote-breakdown li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(112px, 20%);
+    grid-template-columns: minmax(0, 1fr) minmax(106px, 18%);
 }
 #quote-calculator .quote-breakdown li span:last-child {
     justify-self: start;
@@ -2279,18 +2279,18 @@ section .con_wrap:not(.package_full),
 @media (max-width: 780px) {
     #price .price_li > li { column-gap: 8px; }
     #quote-calculator .quote-choice {
-        grid-template-columns: 17px minmax(0, 1fr) minmax(84px, 17%);
+        grid-template-columns: 17px minmax(0, 1fr) minmax(80px, 15%);
     }
     #quote-calculator .quote-choice.has-quantity {
-        grid-template-columns: 17px minmax(0, 1fr) max-content minmax(84px, 17%);
+        grid-template-columns: 17px minmax(0, 1fr) max-content minmax(80px, 15%);
     }
     #quote-calculator .quote-breakdown li {
-        grid-template-columns: minmax(0, 1fr) minmax(104px, 20%);
+        grid-template-columns: minmax(0, 1fr) minmax(100px, 18%);
     }
 }
 @media (max-width: 520px) {
     #quote-calculator .quote-choice.has-quantity {
-        grid-template-columns: 17px minmax(0, 1fr) minmax(84px, 17%);
+        grid-template-columns: 17px minmax(0, 1fr) minmax(80px, 15%);
         grid-template-areas:
             "check name price"
             ". quantity price";
