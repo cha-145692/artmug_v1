@@ -1732,7 +1732,7 @@ section .sec_tit {
     color: var(--navy); line-height: 1.35; letter-spacing: -.025em;
 }
 section .sec_tit::before, section .sec_tit::after {
-    content: ""; height: 2px; flex: 1 1 0; min-width: 12px;
+    content: ""; height: 4px; flex: 1 1 0; min-width: 12px;
     background: var(--yellow); border-radius: 2px;
 }
 section .sec_tit .gallery-heading-label { display: block; flex: 0 1 auto; min-width: 0; }
@@ -1744,7 +1744,7 @@ section .con_wrap { box-shadow: var(--gallery-shadow); border: 1px solid var(--g
 section .con_wrap .con_tt {
     display: flex; align-items: flex-end; gap: 0;
     margin: 0 18px; padding: 14px 0 0; background: #fff;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: 3px solid var(--yellow);
     color: var(--navy); text-align: left; font-size: 18px; font-weight: 700;
 }
 .con_tt .heading-tab, .quote-legend .heading-tab {
@@ -1763,7 +1763,7 @@ section .con_wrap .con_tt::before { content: none; }
 .reserve_slots .star_wrap { gap: 5px; }
 .reserve_slots .star, .reserve_slots .star.fill { display: block; width: 24px; height: 26px; background: none; text-align: center; color: #788ba5; }
 .reserve_slots .star::before { content: "☆"; font-size: 24px; line-height: 1; }
-.reserve_slots .star.fill::before { content: "★"; color: #d6a827; }
+.reserve_slots .star.fill::before { content: "★"; color: var(--yellow); }
 .reserve_caption { color: var(--g500); font-size: 12px; }
 .portfolio .sec_con { padding: 22px; gap: 14px; overflow: hidden; }
 .portfolio .video { border-radius: 8px; background: var(--gallery-media); }
@@ -1922,7 +1922,7 @@ em { background: #fff1c4; color: var(--navy); }
 .quote-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .quote-settings { display: grid; gap: 16px; min-width: 0; }
 .quote-calculator .quote-group { min-width: 0; padding: 12px; border: 1px solid var(--gallery-card-line); box-shadow: var(--gallery-shadow); background: #fff; margin: 0; overflow: visible; }
-.quote-legend { display: block; width: 100%; max-width: 100%; margin: 0; padding: 0; border: 0; border-bottom: 2px solid var(--yellow); background: #fff; color: var(--navy); font-size: 15px; font-weight: 700; }
+.quote-legend { display: block; width: 100%; max-width: 100%; margin: 0; padding: 0; border: 0; border-bottom: 3px solid var(--yellow); background: #fff; color: var(--navy); font-size: 15px; font-weight: 700; }
 .quote-legend::before { content: none; }
 .quote-base-options, .quote-addons { display: grid; gap: 7px; }
 .quote-choice { display: flex; align-items: center; gap: 9px; padding: 9px 10px; min-width: 0; background: #fff; color: var(--gallery-ink); border: 1px solid var(--gallery-line); border-radius: 8px; cursor: pointer; }
