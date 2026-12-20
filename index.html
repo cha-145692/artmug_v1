@@ -1884,6 +1884,64 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* 견적 계산기 — White Gallery */
+.quote-calculator .sec_con { padding: 22px; }
+.quote-intro { text-align: center; color: var(--g600); font-size: 15px; }
+.quote-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.quote-settings { display: grid; gap: 16px; min-width: 0; }
+.quote-calculator .quote-group { min-width: 0; padding: 12px; border: 1px solid var(--gallery-line); margin: 0; overflow: visible; }
+.quote-legend { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 6px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 800; }
+.quote-legend::before { content: ""; width: 4px; height: 14px; background: var(--yellow); border-radius: 2px; }
+.quote-base-options, .quote-addons { display: grid; gap: 7px; }
+.quote-choice { display: flex; align-items: center; gap: 9px; padding: 9px 10px; min-width: 0; background: #fff; color: var(--gallery-ink); border: 1px solid var(--gallery-line); border-radius: 8px; cursor: pointer; }
+.quote-choice:hover { border-color: var(--navy); }
+.quote-choice:has(input:checked) { border-color: var(--navy); background: #edf1f7; }
+.quote-choice input[type=radio], .quote-choice input[type=checkbox] { accent-color: var(--navy); width: 17px; height: 17px; flex: 0 0 17px; margin: 0; cursor: pointer; }
+.quote-choice-name { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 1.45; font-weight: 600; overflow-wrap: anywhere; }
+.quote-choice-price { color: var(--navy); font-size: 13px; font-weight: 800; flex: 0 0 auto; white-space: nowrap; }
+.quote-choice.is-included { background: #f3f5f8; cursor: default; color: var(--g600); }
+.quote-choice.is-included input { cursor: default; }
+.quote-choice.is-included .quote-choice-price { color: #72591c; font-size: 11px; background: #fff1c4; padding: 2px 6px; border-radius: 4px; }
+.quote-quantity { display: flex; align-items: center; gap: 4px; font-size: 12px; }
+.quote-quantity input { width: 54px; padding: 5px 3px; border-radius: 6px; border: 1px solid var(--gallery-line); text-align: center; background: white; color: var(--navy); font: inherit; }
+.quote-quantity input:disabled { background: #e9eef5; }
+.quote-help, .quote-includes { font-size: 12px; color: var(--g600); margin: 10px 0 0; line-height: 1.55; }
+.quote-includes { padding: 10px; border-left: 3px solid var(--yellow); color: var(--navy); background: #f3f5f8; border-radius: 4px; }
+.quote-includes[hidden] { display: none; }
+.quote-summary { padding: 20px; background: var(--navy); border-radius: 12px; color: white; min-width: 0; }
+.quote-summary h4 { font-size: 19px; font-weight: 800; margin: 0 0 17px; }
+.quote-total-label { font-size: 13px; color: #dce5f0; }
+.quote-total { display: block; font-size: clamp(23px, 3vw, 32px); font-weight: 800; color: var(--yellow); line-height: 1.45; overflow-wrap: anywhere; margin-bottom: 15px; }
+.quote-breakdown { border-top: 1px solid #ffffff40; border-bottom: 1px solid #ffffff40; padding: 10px 0; margin: 0; display: grid; gap: 7px; }
+.quote-breakdown li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; }
+.quote-breakdown li span:first-child { overflow-wrap: anywhere; min-width: 0; }
+.quote-breakdown li span:last-child { white-space: nowrap; flex: 0 0 auto; color: #fff; font-weight: 700; }
+.quote-note { color: #dce5f0; font-size: 12px; line-height: 1.6; margin: 12px 0 18px; }
+.quote-message-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+#quote-message { display: block; width: 100%; min-width: 0; resize: vertical; padding: 10px; box-sizing: border-box; background: #fff; border: 1px solid var(--gallery-line); border-radius: 8px; font: inherit; font-size: 12px; line-height: 1.6; color: var(--navy); }
+.quote-copy, .quote-reset { width: 100%; padding: 12px 8px; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; }
+.quote-copy { border: 0; background: var(--yellow); color: var(--navy); margin-top: 12px; }
+.quote-copy:hover { background: #ffe080; }
+.quote-copy:disabled { opacity: .5; cursor: default; }
+.quote-reset { border: 1px solid #ffffff50; background: transparent; color: #fff; margin-top: 8px; }
+.quote-status { color: #fff; margin-top: 8px; font-size: 12px; text-align: center; }
+.quote-status:empty { display: none; }
+@media (max-width: 780px) {
+    .quote-calculator .sec_con { padding: 12px; }
+    .quote-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .quote-intro { font-size: 13px; }
+    .quote-summary { padding: 16px; }
+    .quote-choice { padding: 9px 7px; gap: 6px; }
+    .quote-choice-name { font-size: 13px; }
+    .quote-choice-price { font-size: 12px; }
+    .quote-quantity input { width: 43px; }
+}
+@media (max-width: 380px) {
+    .quote-choice.has-quantity { flex-wrap: wrap; }
+    .quote-choice.has-quantity .quote-choice-name { flex: 1 1 62%; }
+    .quote-choice.has-quantity .quote-quantity { margin-left: 23px; }
+}
+
         </style>
     </head>
     <body>
@@ -2308,10 +2366,10 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
                         <h3 class="con_tt mona">기본 옵션</h3>
                         <div class="con">
                             <ul class="dot_li price_li">
-                                <li><p class="txt">LD 전신 ★할인중★</p>
+                                <li data-quote-key="ld-full"><p class="txt">LD 전신 ★할인중★</p>
                                     <p class="num"><s>800,000￦</s> ☞ 700,000￦</p></li>
-                                <li><p class="txt">LD 반신</p><p class="num">500,000</p></li>
-                                <li><p class="txt">SD/마스코트</p><p class="num">150,000+</p></li>
+                                <li data-quote-key="ld-half"><p class="txt">LD 반신</p><p class="num">500,000</p></li>
+                                <li data-quote-key="sd"><p class="txt">SD/마스코트</p><p class="num">150,000+</p></li>
                             </ul>
                             <p class="desc">
                                 타입 구분 없이 <em>모든 작업 풀퀄리티</em>로
@@ -2339,26 +2397,26 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
                                     html에서 줄넘김(엔터)는 <br>
                                 -->
 
-                                <li>
+                                <li data-quote-key="vbridger">
                                     <p class="txt">VBridger <b class="mona">(입모양 16점/입삐죽/오물오물)</b></p><p class="num">140,000</p>
                                 </li>
-                                <li><p class="txt">볼빵빵</p><p class="num">30,000+</p></li>
-                                <li><p class="txt">혀 내밀기</p><p class="num">80,000+</p></li>
-                                <li><p class="txt">동물 귀/뿔/꼬리</p><p class="num">80,000+</p></li>
-                                <li><p class="txt">헤어 추가</p><p class="num">150,000+</p></li>
-                                <li><p class="txt">의상 추가</p><p class="num">250,000+</p></li>
-                                <li><p class="txt">표정 추가</p><p class="num">10,000</p></li>
-                                <li>
+                                <li data-quote-key="puff"><p class="txt">볼빵빵</p><p class="num">30,000+</p></li>
+                                <li data-quote-key="tongue"><p class="txt">혀 내밀기</p><p class="num">80,000+</p></li>
+                                <li data-quote-key="animal"><p class="txt">동물 귀/뿔/꼬리</p><p class="num">80,000+</p></li>
+                                <li data-quote-key="hair"><p class="txt">헤어 추가</p><p class="num">150,000+</p></li>
+                                <li data-quote-key="outfit"><p class="txt">의상 추가</p><p class="num">250,000+</p></li>
+                                <li data-quote-key="expression"><p class="txt">표정 추가</p><p class="num">10,000</p></li>
+                                <li data-quote-key="animated">
                                     <p class="txt">표정 추가 <b class="mona">(애니메이션)</b></p><p class="num">30,000+</p>
                                     <span class="caption mona">
                                         애니메이션 기능이 포함된 눈물, 하트, 반짝 등
                                     </span>
                                 </li>
-                                <li><p class="txt">SD변신</p><p class="num">350,000+</p></li>
-                                <li><p class="txt">게임 컨트롤러</p><p class="num">150,000+</p></li>
-                                <li><p class="txt">마이크</p><p class="num">50,000+</p></li>
-                                <li><p class="txt">기타 에셋</p><p class="num">문의</p></li>
-                                <li><p class="txt">300파츠 이상 추가금</p><p class="num"><span class="mona">(10파츠 당)</span> 30,000</p></li>
+                                <li data-quote-key="sd-change"><p class="txt">SD변신</p><p class="num">350,000+</p></li>
+                                <li data-quote-key="controller"><p class="txt">게임 컨트롤러</p><p class="num">150,000+</p></li>
+                                <li data-quote-key="mic"><p class="txt">마이크</p><p class="num">50,000+</p></li>
+                                <li data-quote-key="other"><p class="txt">기타 에셋</p><p class="num">문의</p></li>
+                                <li data-quote-key="parts"><p class="txt">300파츠 이상 추가금</p><p class="num"><span class="mona">(10파츠 당)</span> 30,000</p></li>
                             </ul>
                             <p class="desc">
                                 옵션에 없는 리깅도 편하게 문의주세요!
@@ -2372,7 +2430,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
                         <div class="gallery-packages">
 					
                             <!-- VBridger 패키지 -->
-                            <div class="con package_special">
+                            <div class="con package_special" data-quote-key="vpackage">
                                 <div class="package_head">
                                     <div class="package_info">
                                         <span class="package_badge mona">BEST</span>
@@ -2398,7 +2456,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
                             </div>
 					
                             <!-- 가치코이 패키지 -->
-                            <div class="con package_special">
+                            <div class="con package_special" data-quote-key="gpackage">
                                 <div class="package_head">
                                     <div class="package_info">
                                         <p class="package_name mona">가치코이 패키지 ★할인중★</p>
@@ -2723,6 +2781,45 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
                 </section>
                 <!-- // 의뢰 신청 양식 -->
 
+                <!-- 견적 계산기: 가격 안내의 data-quote-key 항목에서 가격을 읽습니다. -->
+                <section class="quote-calculator" id="quote-calculator">
+                    <h3 class="sec_tit mona"><span class="gallery-heading-label">견적 계산기<span class="gallery-english">ESTIMATE</span></span></h3>
+                    <div class="sec_con">
+                        <p class="quote-intro">원하는 기본 타입과 추가 옵션을 선택한 후, 견적을 복사해 문의해 주세요.</p>
+                        <form id="quote-form" class="quote-form">
+                            <div class="quote-layout">
+                                <div class="quote-settings">
+                                    <fieldset class="con_wrap quote-group">
+                                        <legend class="quote-legend">기본 타입 / 패키지</legend>
+                                        <div id="quote-base-options" class="quote-base-options"></div>
+                                        <p id="quote-package-includes" class="quote-includes" hidden></p>
+                                    </fieldset>
+                                    <fieldset class="con_wrap quote-group">
+                                        <legend class="quote-legend">추가 옵션</legend>
+                                        <div id="quote-addons" class="quote-addons"></div>
+                                        <p class="quote-help">표정과 파츠 추가금은 추가할 수량을 입력해 주세요.</p>
+                                    </fieldset>
+                                </div>
+                                <div class="quote-summary">
+                                    <h4>예상 견적</h4>
+                                    <div class="quote-total-label" id="quote-total-label">합계</div>
+                                    <output id="quote-total" class="quote-total" aria-live="polite">—</output>
+                                    <ul id="quote-breakdown" class="quote-breakdown"></ul>
+                                    <p id="quote-price-note" class="quote-note">실제 금액은 PSD와 세부 옵션을 확인한 후 확정됩니다.</p>
+                                    <label class="quote-message-label" for="quote-message">문의용 문구</label>
+                                    <textarea id="quote-message" rows="8" readonly spellcheck="false"></textarea>
+                                    <button id="quote-copy" type="button" class="quote-copy" disabled>견적 및 문의 내용 복사하기</button>
+                                    <button type="reset" class="quote-reset">선택 초기화</button>
+                                    <p id="quote-status" role="status" class="quote-status"></p>
+                                </div>
+                            </div>
+                        </form>
+                        <noscript>견적 계산기를 사용하려면 JavaScript를 활성화해 주세요.</noscript>
+                    </div>
+                </section>
+                <!-- // 견적 계산기 -->
+
+
             </div>
 
             <footer class="gallery-footer"><div class="gallery-brand">DANCHUNG<span>.</span></div><p>LIVE2D RIGGING STUDIO</p></footer>
@@ -2899,6 +2996,160 @@ if(motion&&typeof motion.update==='function'){
             breakpoints: { 600: { slidesPerView: 2 }, 1000: { slidesPerView: 2, spaceBetween: 20 } }
         });
     });
+</script>
+<script id="quote-calculator-script">
+(function () {
+    'use strict';
+    const root = document.getElementById('quote-calculator');
+    if (!root) return;
+    const $ = id => document.getElementById(id);
+    const form = $('quote-form'), copyButton = $('quote-copy');
+    const money = amount => amount.toLocaleString('ko-KR') + '원';
+    // Read the visible current prices rather than keeping a duplicate price list.
+    function parsePrice(text) {
+        const matches = String(text).match(/\d[\d,]*/g);
+        if (!matches) return {amount: null, minimum: false};
+        return {amount: Number(matches[matches.length - 1].replace(/,/g, '')), minimum: /\+\s*$/.test(text.trim())};
+    }
+    function getPrice(key) {
+        const row = document.querySelector('#price [data-quote-key="' + key + '"]');
+        if (!row) throw new Error('가격표 항목을 찾을 수 없습니다: ' + key);
+        const node = row.querySelector('.num, .package_price strong');
+        if (!node) throw new Error('가격을 확인할 수 없습니다: ' + key);
+        const clean = node.cloneNode(true);
+        clean.querySelectorAll('s, del').forEach(el => el.remove());
+        const result = parsePrice(clean.textContent);
+        if (result.amount === null && !/문의/.test(clean.textContent)) throw new Error('가격 형식 확인 필요: ' + key);
+        return result;
+    }
+    const baseDefs = [
+        ['ld-full','LD 전신'], ['ld-half','LD 반신'], ['sd','SD/마스코트'],
+        ['vpackage','VBridger 패키지'], ['gpackage','가치코이 패키지']
+    ];
+    const addonDefs = [
+        ['vbridger','VBridger'], ['puff','볼빵빵'], ['tongue','혀 내밀기'],
+        ['animal','동물 귀/뿔/꼬리'], ['hair','헤어 추가'], ['outfit','의상 추가'],
+        ['expression','표정 추가 (기본 포함분 외)','종'],
+        ['animated','표정 추가 (애니메이션, 포함분 외)','종'],
+        ['sd-change','SD변신'], ['controller','게임 컨트롤러'], ['mic','마이크'],
+        ['other','기타 에셋'], ['parts','300파츠 이상 추가금 (10파츠 단위)','단위']
+    ];
+    const packages = {
+        vpackage: {included: ['vbridger','puff'], note: 'LD 전신, VBridger (입모양 16점·입삐죽·오물오물), 볼빵빵, 표정 3종(애니메이션 포함)'},
+        gpackage: {included: ['vbridger','puff'], note: 'LD 전신, 가치코이 모션, VBridger (입모양 16점·입삐죽·오물오물), 볼빵빵, 표정 3종(애니메이션 포함)'}
+    };
+    function includedKeys(base) { return packages[base] ? packages[base].included : []; }
+    function priceText(p, qty = 1) { return p.amount === null ? '별도 문의' : money(p.amount * qty) + (p.minimum ? '~' : ''); }
+    function calculate(base, selected) {
+        const entries = [{...base, qty: 1}];
+        const included = includedKeys(base.key);
+        entries.push(...selected.filter(x => !included.includes(x.key)));
+        const subtotal = entries.reduce((sum,x) => sum + (x.amount === null ? 0 : x.amount * x.qty),0);
+        return {entries, subtotal, minimum: entries.some(x=>x.minimum), unknown: entries.some(x=>x.amount===null)};
+    }
+    // DOM rendering is isolated from the portfolio / Live2D scripts.
+    function el(tag, className, value) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (value !== undefined) node.textContent = value;
+        return node;
+    }
+    const bases = [], addons = [];
+    function build() {
+        baseDefs.forEach(([key, name], index) => {
+            const p = {...getPrice(key), key, name};
+            const label = el('label','quote-choice');
+            const input = el('input'); input.type = 'radio'; input.name = 'quote-base'; input.value = key;
+            input.defaultChecked = index === 0; input.checked = input.defaultChecked;
+            label.append(input,el('span','quote-choice-name',name),el('span','quote-choice-price',priceText(p)));
+            $('quote-base-options').append(label);
+            bases.push({...p, input});
+        });
+        addonDefs.forEach(([key, name, unit]) => {
+            const p = {...getPrice(key), key, name, unit};
+            const label = el('div','quote-choice' + (unit ? ' has-quantity' : ''));
+            const input = el('input'); input.type='checkbox'; input.name='quote-addon'; input.value=key; input.id='quote-option-'+key;
+            const price = el('span','quote-choice-price',priceText(p) + (unit && p.amount!==null ? '/'+unit : ''));
+            const nameLabel = el('label','quote-choice-name',name); nameLabel.htmlFor=input.id; label.append(input,nameLabel);
+            let qty = null;
+            if (unit) {
+                const wrap = el('span','quote-quantity');
+                qty=el('input'); qty.type='number'; qty.min='1'; qty.max='999'; qty.step='1'; qty.value='1'; qty.defaultValue='1'; qty.disabled=true;
+                qty.setAttribute('aria-label', name+' 수량');
+                wrap.append(qty,el('span','',unit)); label.append(wrap);
+            }
+            label.append(price); $('quote-addons').append(label);
+            addons.push({...p,input,label,price,qty});
+        });
+    }
+    function getQty(input) {
+        if (!input) return 1;
+        const n=Number(input.value);
+        return Number.isFinite(n) ? Math.max(1,Math.min(999,Math.floor(n))) : 1;
+    }
+    function render() {
+        const base = bases.find(b => b.input.checked) || bases[0];
+        const included = includedKeys(base.key);
+        addons.forEach(a => {
+            const isIncluded = included.includes(a.key);
+            if (isIncluded) a.input.checked = false;
+            a.input.disabled = isIncluded;
+            a.label.classList.toggle('is-included',isIncluded);
+            a.price.textContent = isIncluded ? '패키지 포함' : priceText(a) + (a.unit && a.amount!==null ? '/'+a.unit : '');
+            if (a.qty) a.qty.disabled = !a.input.checked || isIncluded;
+        });
+        const pack=packages[base.key];
+        $('quote-package-includes').hidden=!pack;
+        $('quote-package-includes').textContent=pack ? '포함 구성: '+pack.note : '';
+        const selected=addons.filter(a=>a.input.checked && !a.input.disabled).map(a=>({...a, qty:getQty(a.qty)}));
+        const result=calculate(base,selected);
+        const {entries, subtotal, minimum, unknown}=result;
+        const totalLabel = minimum || unknown ? '예상 최소 금액' : '예상 합계';
+        const total = money(subtotal) + (minimum ? '~' : '') + (unknown ? ' + 별도 문의' : '');
+        $('quote-total-label').textContent=totalLabel;
+        $('quote-total').textContent=total;
+        $('quote-breakdown').replaceChildren(...entries.map(x=>{
+            const row=el('li');
+            row.append(el('span','',x.name+(x.unit ? ' × '+x.qty+x.unit : '')),el('span','',priceText(x,x.qty)));
+            return row;
+        }));
+        const notice = [minimum ? '~ 표시 옵션은 최소 금액입니다.' : '',unknown ? '기타 문의 옵션은 합계에 포함되지 않습니다.' : '','실제 금액은 PSD와 세부 옵션 확인 후 확정됩니다.'].filter(Boolean).join(' ');
+        $('quote-price-note').textContent=notice;
+        $('quote-message').value=[
+            '안녕하세요! 아래 구성으로 리깅 견적 문의드립니다.',
+            '', '[신청 타입 / 패키지]', base.name+' : '+priceText(base),
+            ...(pack ? ['포함 구성: '+pack.note] : []),
+            '', '[추가 옵션]',
+            ...(selected.length ? selected.map(x=>'- '+x.name+(x.unit ? ' × '+x.qty+x.unit : '')+' : '+priceText(x,x.qty)) : ['없음']),
+            '', '[예상 견적]', total,
+            '', notice
+        ].join('\n');
+        copyButton.disabled=false;
+        $('quote-status').textContent='';
+    }
+    async function copyQuote() {
+        const field=$('quote-message');
+        let copied=false;
+        try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(field.value); copied=true; } } catch (_) {}
+        if (!copied) {
+            try { field.focus(); field.select(); field.setSelectionRange(0,field.value.length); copied=document.execCommand('copy'); } catch (_) {}
+        }
+        $('quote-status').textContent=copied?'견적 문의 내용이 복사되었습니다!':'자동 복사가 어려워요. 위 문구를 선택해 복사해 주세요.';
+    }
+    try {
+        build();
+        form.addEventListener('input', render);
+        form.addEventListener('change',e=>{ if(e.target.type==='number')e.target.value=String(getQty(e.target)); render(); });
+        form.addEventListener('reset',()=>setTimeout(render,0));
+        form.addEventListener('submit',e=>e.preventDefault());
+        copyButton.addEventListener('click',copyQuote);
+        render();
+    } catch(error) {
+        console.error(error);
+        $('quote-status').textContent='가격표를 확인할 수 없습니다. 견적은 직접 문의해 주세요.';
+        copyButton.disabled=true;
+    }
+})();
 </script>
 </body>
 </html>
