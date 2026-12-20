@@ -1705,9 +1705,6 @@ img { max-width: 100%; }
 
 
 
-.gallery-footer { background: var(--gallery-card); color: var(--navy); padding: 26px; text-align: center; }
-.gallery-footer .gallery-brand { font-size: 18px; }
-.gallery-footer p { font-size: 11px; letter-spacing: .12em; margin-top: 5px; }
 a:focus-visible, button:focus-visible { outline: 3px solid #b48b0e; outline-offset: 3px; }
 section[id] { scroll-margin-top: 24px; }
 .profile { display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: center; padding: 14px 10px 24px; }
@@ -1941,6 +1938,18 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
     .quote-choice.has-quantity .quote-choice-name { flex: 1 1 62%; }
     .quote-choice.has-quantity .quote-quantity { margin-left: 23px; }
 }
+
+/* 견적 계산기 신청자 정보 */
+.quote-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 12px; }
+.quote-info-field { min-width: 0; display: flex; flex-direction: column; gap: 6px; color: var(--navy); font-size: 13px; font-weight: 700; }
+.quote-info-field > span { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; line-height: 1.5; }
+.quote-required { color: var(--navy); font-size: 10px; background: var(--yellow); padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+.quote-info-field input, .quote-info-field select { display: block; width: 100%; min-width: 0; min-height: 41px; box-sizing: border-box; padding: 9px 8px; border: 1px solid var(--gallery-line); border-radius: 7px; background: #fff; color: var(--navy); font-size: 13px; font-weight: 400; }
+.quote-info-field input:focus, .quote-info-field select:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+.quote-info-field input::placeholder { color: #758196; }
+.quote-required-note { margin-top: 9px; color: #f5cc49; font-size: 12px; line-height: 1.55; text-align: center; }
+.quote-required-note[hidden] { display: none; }
+@media (max-width: 420px) { .quote-info-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; } }
 
         </style>
     </head>
@@ -2412,6 +2421,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
                                         애니메이션 기능이 포함된 눈물, 하트, 반짝 등
                                     </span>
                                 </li>
+                                <li data-quote-key="gachikoi"><p class="txt">가치코이(몸 숙이기)</p><p class="num">200,000</p></li>
                                 <li data-quote-key="sd-change"><p class="txt">SD변신</p><p class="num">350,000+</p></li>
                                 <li data-quote-key="controller"><p class="txt">게임 컨트롤러</p><p class="num">150,000+</p></li>
                                 <li data-quote-key="mic"><p class="txt">마이크</p><p class="num">50,000+</p></li>
@@ -2756,39 +2766,56 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
                 </section>
                 <!-- // 협업 작가 -->
 
-                <!-- 의뢰 신청 양식 -->
-                <section class="request nav_sec" id="request">
-                    <h3 class="sec_tit mona"><span class="gallery-heading-label">의뢰 신청 양식<span class="gallery-english">REQUEST</span></span></h3>
-                    <div class="sec_con">
-
-                        <div class="con_wrap">
-                            <p class="request_txt">
-★0. PSD파일 첨부 필수!★
-1. 개인/기업: 
-2. 활동 닉네임: 
-3. 신청 타입: (LD전신 / LD반신 / 기타(SD/마스코트/동물캐릭터))
-4. 추가 옵션: 
-5. 방송장비: (웹캠 / 아이폰)
-6. 일러스트 작가님: 
-7. 제작과정 공개가능 여부&작업물 공개가능일 (영구비공개 불가):
-8. 캐릭터 설정 및 참고자료:
-9. 기타 문의 사항:
-                        </p>
-                            <button class="btn_copy mona" onclick="copy();">양식 복사하기</button>
-                        </div>
-
-                    </div>
-                </section>
-                <!-- // 의뢰 신청 양식 -->
-
                 <!-- 견적 계산기: 가격 안내의 data-quote-key 항목에서 가격을 읽습니다. -->
                 <section class="quote-calculator" id="quote-calculator">
                     <h3 class="sec_tit mona"><span class="gallery-heading-label">견적 계산기<span class="gallery-english">ESTIMATE</span></span></h3>
                     <div class="sec_con">
-                        <p class="quote-intro">원하는 기본 타입과 추가 옵션을 선택한 후, 견적을 복사해 문의해 주세요.</p>
+                        <p class="quote-intro">신청자 정보를 입력하고 원하는 옵션을 선택한 후, 견적을 복사해 문의해 주세요.</p>
                         <form id="quote-form" class="quote-form">
                             <div class="quote-layout">
                                 <div class="quote-settings">
+                                    <fieldset class="con_wrap quote-group">
+                                        <legend class="quote-legend">신청자 정보</legend>
+                                        <div class="quote-info-grid">
+                                            <label class="quote-info-field" for="quote-client">
+                                                <span>개인 / 기업 <strong class="quote-required">필수</strong></span>
+                                                <select id="quote-client" name="quote-client" required>
+                                                    <option value="">선택해 주세요</option>
+                                                    <option value="개인">개인</option>
+                                                    <option value="기업">기업</option>
+                                                </select>
+                                            </label>
+                                            <label class="quote-info-field" for="quote-nickname">
+                                                <span>활동 닉네임</span>
+                                                <input id="quote-nickname" name="quote-nickname" type="text" placeholder="선택 입력" autocomplete="nickname">
+                                            </label>
+                                            <label class="quote-info-field" for="quote-device">
+                                                <span>방송장비 <strong class="quote-required">필수</strong></span>
+                                                <select id="quote-device" name="quote-device" required>
+                                                    <option value="">선택해 주세요</option>
+                                                    <option value="웹캠">웹캠</option>
+                                                    <option value="아이폰">아이폰</option>
+                                                </select>
+                                            </label>
+                                            <label class="quote-info-field" for="quote-artist">
+                                                <span>일러스트 작가님</span>
+                                                <input id="quote-artist" name="quote-artist" type="text" placeholder="선택 입력">
+                                            </label>
+                                            <label class="quote-info-field" for="quote-disclosure">
+                                                <span>제작과정 공개가능 여부</span>
+                                                <select id="quote-disclosure" name="quote-disclosure">
+                                                    <option value="">선택 안 함</option>
+                                                    <option value="O">O (가능)</option>
+                                                    <option value="X">X (불가)</option>
+                                                </select>
+                                            </label>
+                                            <label class="quote-info-field" for="quote-release-date">
+                                                <span>작업물 공개가능일</span>
+                                                <input id="quote-release-date" name="quote-release-date" type="date">
+                                            </label>
+                                        </div>
+                                        <p class="quote-help">※ 문의 시 PSD 파일을 첨부해 주세요. 작업물 영구 비공개는 불가합니다.</p>
+                                    </fieldset>
                                     <fieldset class="con_wrap quote-group">
                                         <legend class="quote-legend">기본 타입 / 패키지</legend>
                                         <div id="quote-base-options" class="quote-base-options"></div>
@@ -2807,8 +2834,9 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
                                     <ul id="quote-breakdown" class="quote-breakdown"></ul>
                                     <p id="quote-price-note" class="quote-note">실제 금액은 PSD와 세부 옵션을 확인한 후 확정됩니다.</p>
                                     <label class="quote-message-label" for="quote-message">문의용 문구</label>
-                                    <textarea id="quote-message" rows="8" readonly spellcheck="false"></textarea>
+                                    <textarea id="quote-message" rows="12" readonly spellcheck="false"></textarea>
                                     <button id="quote-copy" type="button" class="quote-copy" disabled>견적 및 문의 내용 복사하기</button>
+                                    <p id="quote-required-note" class="quote-required-note" aria-live="polite">개인/기업 및 방송장비를 선택하면 복사할 수 있어요.</p>
                                     <button type="reset" class="quote-reset">선택 초기화</button>
                                     <p id="quote-status" role="status" class="quote-status"></p>
                                 </div>
@@ -2821,8 +2849,6 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 
 
             </div>
-
-            <footer class="gallery-footer"><div class="gallery-brand">DANCHUNG<span>.</span></div><p>LIVE2D RIGGING STUDIO</p></footer>
 
 
         <script>    // 포트폴리오 리스트 노출
@@ -2863,15 +2889,6 @@ thumb_wrap.innerHTML = thumbs_html;
 
 
 
-// 양식복사
-function copy(){
-    const text = document.querySelector('.request_txt').innerText;
-    navigator.clipboard.writeText(text).then(() => {
-        alert("클립보드에 복사되었습니다.");
-    }).catch(err => {
-        console.error('복사 실패:', err);
-    });
-}
 
 
 var num = 0;
@@ -3031,12 +3048,12 @@ if(motion&&typeof motion.update==='function'){
         ['animal','동물 귀/뿔/꼬리'], ['hair','헤어 추가'], ['outfit','의상 추가'],
         ['expression','표정 추가 (기본 포함분 외)','종'],
         ['animated','표정 추가 (애니메이션, 포함분 외)','종'],
-        ['sd-change','SD변신'], ['controller','게임 컨트롤러'], ['mic','마이크'],
+        ['gachikoi','가치코이(몸 숙이기)'], ['sd-change','SD변신'], ['controller','게임 컨트롤러'], ['mic','마이크'],
         ['other','기타 에셋'], ['parts','300파츠 이상 추가금 (10파츠 단위)','단위']
     ];
     const packages = {
         vpackage: {included: ['vbridger','puff'], note: 'LD 전신, VBridger (입모양 16점·입삐죽·오물오물), 볼빵빵, 표정 3종(애니메이션 포함)'},
-        gpackage: {included: ['vbridger','puff'], note: 'LD 전신, 가치코이 모션, VBridger (입모양 16점·입삐죽·오물오물), 볼빵빵, 표정 3종(애니메이션 포함)'}
+        gpackage: {included: ['vbridger','puff','gachikoi'], note: 'LD 전신, 가치코이 모션(몸 숙이기), VBridger (입모양 16점·입삐죽·오물오물), 볼빵빵, 표정 3종(애니메이션 포함)'}
     };
     function includedKeys(base) { return packages[base] ? packages[base].included : []; }
     function priceText(p, qty = 1) { return p.amount === null ? '별도 문의' : money(p.amount * qty) + (p.minimum ? '~' : ''); }
@@ -3087,7 +3104,32 @@ if(motion&&typeof motion.update==='function'){
         const n=Number(input.value);
         return Number.isFinite(n) ? Math.max(1,Math.min(999,Math.floor(n))) : 1;
     }
+    function getApplicant() {
+        return {
+            client: $('quote-client').value,
+            nickname: $('quote-nickname').value.trim(),
+            device: $('quote-device').value,
+            artist: $('quote-artist').value.trim(),
+            disclosure: $('quote-disclosure').value,
+            releaseDate: $('quote-release-date').value
+        };
+    }
+    function applicantComplete(info) {
+        return ['개인','기업'].includes(info.client) && ['웹캠','아이폰'].includes(info.device);
+    }
+    function applicantLines(info) {
+        return [
+            '[신청자 정보]',
+            '개인/기업: '+info.client,
+            '활동 닉네임: '+info.nickname,
+            '방송장비: '+info.device,
+            '일러스트 작가님: '+info.artist,
+            '제작과정 공개가능 여부: '+info.disclosure,
+            '작업물 공개가능일: '+info.releaseDate
+        ];
+    }
     function render() {
+        const applicant = getApplicant();
         const base = bases.find(b => b.input.checked) || bases[0];
         const included = includedKeys(base.key);
         addons.forEach(a => {
@@ -3117,17 +3159,25 @@ if(motion&&typeof motion.update==='function'){
         $('quote-price-note').textContent=notice;
         $('quote-message').value=[
             '안녕하세요! 아래 구성으로 리깅 견적 문의드립니다.',
+            '', ...applicantLines(applicant),
             '', '[신청 타입 / 패키지]', base.name+' : '+priceText(base),
             ...(pack ? ['포함 구성: '+pack.note] : []),
             '', '[추가 옵션]',
             ...(selected.length ? selected.map(x=>'- '+x.name+(x.unit ? ' × '+x.qty+x.unit : '')+' : '+priceText(x,x.qty)) : ['없음']),
             '', '[예상 견적]', total,
-            '', notice
+            '', notice, '※ 문의 시 PSD 파일 첨부 필수. 작업물 영구 비공개 불가.'
         ].join('\n');
-        copyButton.disabled=false;
+        const complete=applicantComplete(applicant);
+        copyButton.disabled=!complete;
+        $('quote-required-note').hidden=complete;
         $('quote-status').textContent='';
     }
     async function copyQuote() {
+        if (!applicantComplete(getApplicant())) {
+            form.reportValidity();
+            return;
+        }
+        render();
         const field=$('quote-message');
         let copied=false;
         try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(field.value); copied=true; } } catch (_) {}
