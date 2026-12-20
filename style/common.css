@@ -2200,10 +2200,10 @@ section .con_wrap:not(.package_full),
 }
 
 
-/* 가격표: 기호·금액·최소금액 표시를 고정된 열로 정돈 */
+/* 가격표: 오른쪽 20%를 가격 열로 사용하고 금액 전체를 왼쪽 정렬 */
 #price .price_li > li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 20%);
     align-items: start;
     gap: 4px 12px;
 }
@@ -2218,36 +2218,56 @@ section .con_wrap:not(.package_full),
 #price .price_li > li > .num {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    justify-self: end;
+    align-items: flex-start;
+    justify-self: stretch;
     gap: 2px;
-    text-align: right;
+    text-align: left;
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum";
     white-space: nowrap;
 }
 #price .price_li .num .price-amount {
-    display: grid;
-    grid-template-columns: 1.05em 7ch .9em;
-    align-items: baseline;
-    column-gap: 2px;
+    display: inline;
     color: inherit;
     font-size: inherit;
     font-weight: inherit;
+    white-space: nowrap;
 }
 #price .price_li .num .price-amount > span {
+    display: inline;
     color: inherit;
     font-size: inherit;
     font-weight: inherit;
 }
-#price .price-currency { text-align: left; }
-#price .price-digits { text-align: right; }
-#price .price-suffix { text-align: left; }
-#price .price-inquiry .price-digits { grid-column: 1 / 3; }
 #price .price_li .num .price-before {
     font-size: .8em;
     line-height: 1.4;
-    margin-right: 1.1em;
+    margin-right: 0;
+}
+
+/* 견적 계산: 수량 입력 유무에 관계없이 가격 열의 시작 위치를 통일 */
+#quote-calculator .quote-choice {
+    display: grid;
+    grid-template-columns: 17px minmax(0, 1fr) minmax(112px, 20%);
+    align-items: center;
+}
+#quote-calculator .quote-choice.has-quantity {
+    grid-template-columns: 17px minmax(0, 1fr) max-content minmax(112px, 20%);
+}
+#quote-calculator .quote-choice-price {
+    justify-self: start;
+    text-align: left;
+    white-space: nowrap;
+}
+#quote-calculator .quote-breakdown li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(112px, 20%);
+}
+#quote-calculator .quote-breakdown li span:last-child {
+    justify-self: start;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 #quote-calculator .quote-choice-price,
 #quote-calculator .quote-breakdown li span:last-child,
@@ -2258,4 +2278,31 @@ section .con_wrap:not(.package_full),
 }
 @media (max-width: 780px) {
     #price .price_li > li { column-gap: 8px; }
+    #quote-calculator .quote-choice {
+        grid-template-columns: 17px minmax(0, 1fr) minmax(104px, 20%);
+    }
+    #quote-calculator .quote-choice.has-quantity {
+        grid-template-columns: 17px minmax(0, 1fr) max-content minmax(104px, 20%);
+    }
+    #quote-calculator .quote-breakdown li {
+        grid-template-columns: minmax(0, 1fr) minmax(104px, 20%);
+    }
+}
+@media (max-width: 520px) {
+    #quote-calculator .quote-choice.has-quantity {
+        grid-template-columns: 17px minmax(0, 1fr) minmax(104px, 20%);
+        grid-template-areas:
+            "check name price"
+            ". quantity price";
+    }
+    #quote-calculator .quote-choice.has-quantity > input { grid-area: check; }
+    #quote-calculator .quote-choice.has-quantity > .quote-choice-name { grid-area: name; }
+    #quote-calculator .quote-choice.has-quantity > .quote-quantity {
+        grid-area: quantity;
+        margin-left: 0;
+    }
+    #quote-calculator .quote-choice.has-quantity > .quote-choice-price {
+        grid-area: price;
+        align-self: start;
+    }
 }
