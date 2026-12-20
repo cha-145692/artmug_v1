@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/monas.css">
-        <link rel="stylesheet" href="./style/common.css?v=25">
+        <link rel="stylesheet" href="./style/common.css?v=26">
     </head>
 
             <!-- 프로필 -->
@@ -1002,7 +1002,7 @@ document.querySelectorAll('.price .package_price').forEach(function(price) {
             const p = {...getPrice(key), key, name, unit};
             const label = el('div','quote-choice' + (unit ? ' has-quantity' : ''));
             const input = el('input'); input.type='checkbox'; input.name='quote-addon'; input.value=key; input.id='quote-option-'+key;
-            const price = el('span','quote-choice-price',priceText(p) + (unit && p.amount!==null ? '/'+unit : ''));
+            const price = el('span','quote-choice-price',priceText(p));
             const nameLabel = el('label','quote-choice-name',name); nameLabel.htmlFor=input.id; label.append(input,nameLabel);
             let qty = null;
             if (unit) {
@@ -1053,7 +1053,7 @@ document.querySelectorAll('.price .package_price').forEach(function(price) {
             if (isIncluded) a.input.checked = false;
             a.input.disabled = isIncluded;
             a.label.classList.toggle('is-included',isIncluded);
-            a.price.textContent = isIncluded ? '패키지 포함' : priceText(a) + (a.unit && a.amount!==null ? '/'+a.unit : '');
+            a.price.textContent = isIncluded ? '패키지 포함' : priceText(a);
             if (a.qty) a.qty.disabled = !a.input.checked || isIncluded;
         });
         const pack=packages[base.key];
