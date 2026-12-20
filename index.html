@@ -40,7 +40,8 @@
             }
 
             body {
-                line-height: 1;
+                line-height:1;
+                background:#fff;
             }
 
             ol, ul {
@@ -113,6 +114,12 @@
                 --font: 'MonaS12';
             }
 
+            /* 디자인 토큰: 남색 베이스 + 노랑 포인트(할인/마감/테이프에만 사용) */
+            :root{
+                --navy:#1F2A5C; --navy-50:#F1F3FA; --navy-100:#DDE3F7; --navy-200:#C5CEE8; --navy-300:#7C8DD0;
+                --point:#FFC400; --point-ink:#171411;
+            }
+
             #cha145692 {
                 max-width:100%;
             }
@@ -123,15 +130,15 @@
             }
 
             body {
-                background: var(--p200);
+                background: var(--navy-100);
             }
 
             #container {
                 width:1180px;
                 max-width:100%;
-                margin: 0 auto;
-                background: linear-gradient(9deg,#FFFCF2 0%,  var(--p100) 40%, #fff 100%);
-                padding: 200px 40px 60px;
+                margin:0 auto;
+                background:#fff;
+                padding:200px 40px 60px;
             }
 
             img {
@@ -143,28 +150,46 @@
             }
 
             section .sec_tit {
-                position: relative;
-                width: 208px;
-                padding: 11.5px 0;
-                text-align: center;
-                background:url('./img/sec_tab_bg.webp') no-repeat center top/cover;
+                position:relative;
+                padding:7px 28px;
+                text-align:center;
+                background:#fff;
                 font-size:18px;
                 font-weight:600;
-                z-index: 2;
+                z-index:2;
+                display:inline-block;
+                min-width:160px;
+                margin:0 0 16px 4px;
+                border:2px solid var(--navy);
+                border-radius:10px;
+                box-shadow:3px 3px 0 0 var(--navy);
+                color:var(--navy);
             }
 
             section .sec_con {
-                position: relative;
-                z-index: 1;
-                background:#fff url('./img/sec_tabbar.webp') no-repeat left top/100% auto;
-                border:2px solid var(--p500);
-                border-radius:0 10px 10px 10px;
-                padding: 90px 30px 30px;
-                margin-top: -2px;
-                box-shadow:4px 4px 0 0 var(--p500);
-                display: flex;
-                flex-direction: column;
+                position:relative;
+                z-index:1;
+                background:#fff;
+                border:2px solid var(--navy);
+                border-radius:14px;
+                padding:30px;
+                box-shadow:6px 6px 0 0 var(--navy);
+                display:flex;
+                flex-direction:column;
                 gap:30px;
+            }
+
+            /* 카드 모서리 테이프 (노랑 포인트) */
+            section .sec_con:before {
+                content:'';
+                position:absolute;
+                top:-13px;
+                right:40px;
+                width:92px;
+                height:24px;
+                background:rgba(255,196,0,.85);
+                transform:rotate(4deg);
+                pointer-events:none;
             }
 
             section + section {
@@ -172,21 +197,21 @@
             }
 
             section .con_wrap {
-                width: 100%;
-                border-radius:10px;
-                border:2px solid var(--p300);
-                box-shadow:4px 4px 0 0 var(--p400);
-                overflow: hidden;
+                width:100%;
+                border-radius:12px;
+                border:2px solid var(--navy);
+                box-shadow:3px 3px 0 0 var(--navy-200);
+                overflow:hidden;
             }
 
             section .con_wrap .con_tt {
-                padding: 15px 0;
-                border-bottom:2px solid var(--p300);
-                background: var(--p100);
-                text-align: center;
+                padding:15px 0;
+                border-bottom:2px solid var(--navy);
+                background:var(--navy-50);
+                text-align:center;
                 font-size:18px;
                 font-weight:600;
-                color:var(--p600);
+                color:var(--navy);
             }
 
             section .con_wrap .con {
@@ -209,7 +234,7 @@
                 top: 10px;
                 width: 3px;
                 height: 3px;
-                background: var(--p500);
+                background: var(--navy);
                 border-radius:50%;
             }
 
@@ -226,7 +251,7 @@
                 left: 0;
                 right: 0;
                 top: 12px;
-                border-top:2px dotted var(--p300);
+                border-top:2px dotted var(--navy-200);
                 z-index: -1;
             }
 
@@ -237,7 +262,7 @@
 
             .price_li li p b {
                 font-size:12px;
-                color:var(--p500);
+                color:var(--navy);
                 font-weight:600;
             }
 
@@ -247,7 +272,7 @@
 
             .price_li li p.num {
                 padding-left: 10px;
-                color:var(--p700);
+                color:var(--navy);
                 font-family:'SUIT-B';
             }
 
@@ -258,18 +283,18 @@
             }
 
             p a {
-                color:var(--p500);
+                color:var(--navy);
                 font-weight:600;
                 text-decoration: underline;
             }
 
             b {
-                color:var(--p500);
+                color:var(--navy);
                 font-weight:600;
             }
 
             em {
-                background: var(--p300);
+                background: var(--navy-200);
             }
 
             .caption {
@@ -277,7 +302,21 @@
                 width: 100%;
                 padding: 0 10px;
                 font-size:12px;
-                color:var(--p500);
+                color:var(--navy);
+            }
+
+            /* 할인중 알약 */
+            .sale {
+                display:inline-block;
+                margin-left:8px;
+                padding:1px 9px;
+                border-radius:999px;
+                background:var(--point);
+                color:var(--point-ink);
+                font-size:11px;
+                font-weight:700;
+                line-height:1.7;
+                vertical-align:middle;
             }
 
             br.mo {
@@ -294,7 +333,7 @@
             }
 
             .profile .txt_sec .info {
-                border:2px solid var(--p500);
+                border:2px solid var(--navy);
                 border-width:2px 0;
                 padding: 10px;
             }
@@ -302,7 +341,7 @@
             .profile .txt_sec .info .job {
                 font-size:16px;
                 font-weight:600;
-                color:var(--p500);
+                color:var(--navy);
             }
 
             .profile .txt_sec .info .name {
@@ -333,8 +372,8 @@
                 transform:translateY(-50%);
                 width: 12px;
                 height: 12px;
-                border:2px solid var(--p400);
-                box-shadow: 2px 2px 0 0 var(--p500);
+                border:2px solid var(--navy-300);
+                box-shadow: 2px 2px 0 0 var(--navy);
             }
 
             .profile .txt_sec .intro p {
@@ -348,7 +387,7 @@
             }
 
             .portfolio .sec_con {
-                padding: 90px 100px 30px;
+                padding:30px 100px 30px;
                 gap:20px;
             }
 
@@ -387,12 +426,12 @@
             .portfolio .sl_portfolio .desc {
                 padding: 10px 0;
                 text-align: center;
-                background: var(--p200);
+                background: var(--navy-100);
             }
 
             .portfolio .sl_portfolio .desc .tit {
                 font-size:18px;
-                color:var(--p500);
+                color:var(--navy);
                 font-weight:600;
                 text-align: center;
             }
@@ -419,8 +458,8 @@
                 width: 50px;
                 height: 50px;
                 border-radius:50%;
-                border:2px solid var(--p500);
-                background: var(--p200) url('./img/arr_next.webp') no-repeat center center;
+                border:2px solid var(--navy);
+                background: var(--navy-100) url('./img/arr_next.webp') no-repeat center center;
                 cursor:pointer;
             }
 
@@ -448,7 +487,7 @@
             }
 
             .portfolio .sl_portfolio_thumb .swiper-slide-thumb-active {
-                border:2px solid var(--p600);
+                border:2px solid var(--navy);
             }
 
             .portfolio .sl_portfolio_thumb .swiper-slide-thumb-active:after {
@@ -512,8 +551,8 @@
             }
 
             .process .process_li li.on {
-                background: var(--p500);
-                border-color:var(--p500);
+                background: var(--navy);
+                border-color:var(--navy);
                 color:#fff;
                 text-shadow: 0.3px 0.3px 0 #fff,     -0.3px -0.3px 0 #fff,     0.3px -0.3px 0 #fff,     -0.3px 0.3px 0 #fff;
             }
@@ -538,17 +577,17 @@
                 justify-content: center;
                 align-items: center;
                 padding: 15px 60px;
-                background: var(--p600);
+                background: var(--navy);
                 color:#fff;
                 font-size:18px;
                 font-weight:600;
-                border:2px solid var(--p300);
+                border:2px solid var(--navy-200);
                 border-radius:8px;
                 cursor:pointer;
             }
 
             nav {
-                background: var(--p500);
+                background: var(--navy);
                 position: fixed;
                 top: 0;
                 left: 0;
@@ -571,7 +610,7 @@
                 background: none;
                 font-size:18px;
                 font-weight:600;
-                color:var(--p300);
+                color:var(--navy-200);
                 line-height: 60px;
                 cursor:pointer;
                 padding: 0;
@@ -616,7 +655,7 @@
                 display:inline-block;
                 padding:5px 12px;
                 margin-bottom:10px;
-                background:var(--p500);
+                background:var(--navy);
                 color:#fff;
                 border-radius:20px;
                 font-size:12px;
@@ -650,17 +689,17 @@
             .package_price strong{
                 display:block;
                 margin-top:3px;
-                color:var(--p700);
+                color:var(--navy);
                 font-size:28px;
                 font-weight:600;
             }
 
-            .package_price span{
+            .package_price span {
                 display:inline-block;
                 margin-top:7px;
                 padding:4px 9px;
-                background:var(--p300);
-                color:var(--p700);
+                background:var(--point);
+                color:var(--point-ink);
                 font-size:12px;
                 font-weight:600;
             }
@@ -671,15 +710,15 @@
                 flex-wrap:wrap;
                 margin-top:24px;
                 padding-top:20px;
-                border-top:2px dotted var(--p300);
+                border-top:2px dotted var(--navy-200);
             }
 
             .package_tags li{
                 padding:8px 15px;
-                border:1px solid var(--p300);
-                border-radius:20px;
-                background:var(--p100);
-                color:var(--p700);
+                border:2px solid var(--navy);
+                border-radius:8px;
+                background:#fff;
+                color:var(--navy);
                 font-size:14px;
                 font-weight:600;
             }
@@ -714,15 +753,15 @@
             }
 
             .fullbody_sale_price strong{
-                color:var(--p700);
+                color:var(--navy);
             }
 
-            .fullbody_sale_badge{
+            .fullbody_sale_badge {
                 display:inline-block;
                 margin-left:6px;
                 padding:4px 9px;
-                background:var(--p300);
-                color:var(--p700);
+                background:var(--point);
+                color:var(--point-ink);
                 font-size:12px;
                 font-weight:600;
                 line-height:1.2;
@@ -739,17 +778,17 @@
 
             .base_tags li{
                 padding:8px 15px;
-                border:1px solid var(--p300);
-                border-radius:20px;
-                background:var(--p100);
-                color:var(--p700);
+                border:2px solid var(--navy);
+                border-radius:8px;
+                background:#fff;
+                color:var(--navy);
                 font-size:14px;
                 font-weight:600;
             }
 
             .base_caption{
                 margin-top:12px;
-                color:var(--p500);
+                color:var(--navy);
                 font-size:12px;
                 line-height:1.6;
             }
@@ -769,14 +808,15 @@
                 flex-wrap:wrap;
             }
 
-            .reserve_slots li{
+            .reserve_slots li {
                 display:flex;
                 align-items:center;
                 gap:10px;
                 padding:10px 18px;
-                border:1px solid var(--p300);
-                border-radius:8px;
+                border:2px solid var(--navy);
+                border-radius:10px;
                 background:#fff;
+                box-shadow:2px 2px 0 0 var(--navy);
             }
 
             .reserve_slots .month{
@@ -790,15 +830,15 @@
                 gap:5px;
             }
 
-            .reserve_slots .star{
+            .reserve_slots .star {
                 display:block;
                 width:24px;
                 height:24px;
-                background:url('./img/star.webp') no-repeat center center/cover;
+                background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='none' stroke='%231F2A5C' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center center/contain;
             }
 
-            .reserve_slots .star.fill{
-                background-image:url('./img/star_fill.webp');
+            .reserve_slots .star.fill {
+                background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='%23FFC400' stroke='%231F2A5C' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E");
             }
 
             .reserve_caption{
@@ -820,9 +860,9 @@
                 margin:0 auto;
                 padding:16px 20px;
                 text-align:center;
-                border:1px solid var(--p300);
+                border:1px solid var(--navy-200);
                 border-radius:8px;
-                background:var(--p100);
+                background:var(--navy-50);
                 color:var(--g700);
                 font-size:15px;
                 font-weight:600;
@@ -838,7 +878,7 @@
             }
 
             .partner_intro h4{
-                color:var(--p700);
+                color:var(--navy);
                 font-size:18px;
                 font-weight:600;
             }
@@ -849,12 +889,12 @@
                 gap:20px;
             }
 
-            .partner_card{
+            .partner_card {
                 overflow:hidden;
-                border:2px solid var(--p300);
+                border:2px solid var(--navy-200);
                 border-radius:16px;
                 background:#fff;
-                box-shadow:4px 4px 0 0 var(--p400);
+                box-shadow:4px 4px 0 0 var(--navy-200);
             }
 
             .partner_card a{
@@ -869,8 +909,8 @@
                 width:100%;
                 aspect-ratio:2 / 1;
                 overflow:hidden;
-                background:var(--p100);
-                border-bottom:2px solid var(--p300);
+                background:var(--navy-50);
+                border-bottom:2px solid var(--navy-200);
             }
 
             .partner_banner img{
@@ -907,20 +947,31 @@
                 }
 
                 section .sec_tit {
-                    width: 31.795vw;
-                    padding: 3.179vw 0;
-                    background:url('./img/sec_tab_bg_m.webp') no-repeat center bottom/100% auto;
+                    width:auto;
+                    padding:1.538vw 5.128vw;
+                    background:#fff;
                     font-size:3.177vw;
+                    min-width:0;
+                    margin:0 0 3.077vw 1.026vw;
+                    border:1px solid var(--navy);
+                    border-radius:2.564vw;
+                    box-shadow:0.769vw 0.769vw 0 0 var(--navy);
                 }
 
                 section .sec_con {
-                    background:#fff url('./img/sec_tabbar_m.webp') no-repeat left top/100% auto;
-                    border:1px solid var(--p500);
-                    border-radius:0 2.564vw 2.564vw 2.564vw;
-                    padding: 18.41vw 2.564vw 3.564vw;
-                    margin-top: -0.256vw;
-                    box-shadow:0.769vw 0.769vw 0 0 var(--p500);
+                    background:#fff;
+                    border:1.5px solid var(--navy);
+                    border-radius:3.077vw;
+                    padding:5.128vw 2.564vw 4.103vw;
+                    margin-top:0;
+                    box-shadow:1.538vw 1.538vw 0 0 var(--navy);
                     gap:7.128vw;
+                }
+                section .sec_con:before {
+                    top:-2.564vw;
+                    right:7.692vw;
+                    width:20.513vw;
+                    height:5.128vw;
                 }
 
                 section + section {
@@ -928,21 +979,21 @@
                 }
 
                 section .con_wrap {
-                    width: 100%;
+                    width:100%;
                     border-radius:2.564vw;
-                    border:1px solid var(--p300);
-                    box-shadow:0.513vw 0.513vw 0 0 var(--p400);
-                    overflow: hidden;
+                    border:1.5px solid var(--navy);
+                    box-shadow:0.769vw 0.769vw 0 0 var(--navy-200);
+                    overflow:hidden;
                 }
 
                 section .con_wrap .con_tt {
-                    padding: 4.051vw 0;
-                    border-bottom:1px solid var(--p300);
-                    background: var(--p100);
-                    text-align: center;
+                    padding:4.051vw 0;
+                    border-bottom:1.5px solid var(--navy);
+                    background:var(--navy-50);
+                    text-align:center;
                     font-size:3.577vw;
                     font-weight:600;
-                    color:var(--p600);
+                    color:var(--navy);
                 }
 
                 section .con_wrap .con {
@@ -1008,7 +1059,7 @@
                 }
 
                 .profile .sec_con {
-                    padding: 16.41vw 0 7.692vw;
+                    padding:5.128vw 0 7.692vw;
                 }
 
                 .profile .txt_sec .info {
@@ -1019,7 +1070,7 @@
                 .profile .txt_sec .info .job {
                     font-size:4.103vw;
                     font-weight:600;
-                    color:var(--p500);
+                    color:var(--navy);
                 }
 
                 .profile .txt_sec .info .name {
@@ -1047,7 +1098,7 @@
                     width: 2.308vw;
                     height: 2.308vw;
                     border-width:1px;
-                    box-shadow:2px 2px 0 0 var(--p500);
+                    box-shadow:2px 2px 0 0 var(--navy);
                 }
 
                 .profile .txt_sec .intro p {
@@ -1065,7 +1116,7 @@
                 }
 
                 .portfolio .sec_con {
-                    padding: 16.41vw 2.564vw 2.564vw;
+                    padding:5.128vw 2.564vw 2.564vw;
                     gap:2.564vw;
                 }
 
@@ -1091,8 +1142,8 @@
                     display: block;
                     width: 6.41vw;
                     height: 6.41vw;
-                    border:1px solid var(--p500);
-                    background: var(--p200) url('./img/arr_mo_next.webp') no-repeat center center/ 4.615vw auto;
+                    border:1px solid var(--navy);
+                    background: var(--navy-100) url('./img/arr_mo_next.webp') no-repeat center center/ 4.615vw auto;
                     cursor:pointer;
                 }
 
@@ -1101,7 +1152,7 @@
                 }
 
                 .portfolio .sl_portfolio_thumb .swiper-slide-thumb-active {
-                    border:1px solid var(--p600);
+                    border:1px solid var(--navy);
                 }
 
                 .sample .sample_li {
@@ -1160,8 +1211,8 @@
                 }
 
                 .process .process_li li.on {
-                    background: var(--p500);
-                    border-color:var(--p500);
+                    background: var(--navy);
+                    border-color:var(--navy);
                     color:#fff;
                     text-shadow: 0.3px 0.3px 0 #fff,     -0.3px -0.3px 0 #fff,     0.3px -0.3px 0 #fff,     -0.3px 0.3px 0 #fff;
                 }
@@ -1184,11 +1235,11 @@
                     justify-content: center;
                     align-items: center;
                     padding: 2.051vw 5.128vw;
-                    background: var(--p600);
+                    background: var(--navy);
                     color:#fff;
                     font-size:3.077vw;
                     font-weight:600;
-                    border:1px solid var(--p300);
+                    border:1px solid var(--navy-200);
                     border-radius:8px;
                     cursor:pointer;
                 }
@@ -1353,10 +1404,10 @@
                     gap:4.103vw;
                 }
 
-                .partner_card{
+                .partner_card {
                     border-width:1px;
                     border-radius:3.077vw;
-                    box-shadow:0.769vw 0.769vw 0 0 var(--p400);
+                    box-shadow:0.769vw 0.769vw 0 0 var(--navy-200);
                 }
 
                 .partner_banner{
@@ -1389,15 +1440,15 @@
             .notice .usage_table th,
             .notice .usage_table td {
                 padding: 14px 10px;
-                border-bottom: 1px solid var(--p300);
+                border-bottom: 1px solid var(--navy-200);
                 text-align: center;
                 vertical-align: middle;
                 word-break: keep-all;
             }
 
             .notice .usage_table th {
-                background: var(--p100);
-                color: var(--p600);
+                background: var(--navy-50);
+                color: var(--navy);
                 font-weight: 600;
             }
             .notice .usage_table th:first-child,
@@ -1415,7 +1466,7 @@
             .notice .usage_notice {
                 margin-top: 18px;
                 padding: 12px 16px;
-                background: var(--p100);
+                background: var(--navy-50);
                 border-radius: 8px;
                 color: var(--g700);
                 font-size: 13px;
@@ -1440,8 +1491,8 @@
 
         <style>
             .live-demo .ld-card {
-                background:#fffdf5;
-                border:1px solid #e8d9ab;
+                background:#F1F3FA;
+                border:1px solid #C5CEE8;
                 border-radius:18px;
                 padding:24px;
                 color:#665638;
@@ -1475,7 +1526,7 @@
                 overflow:hidden;
                 border:1px solid #e9ddb7;
                 border-radius:13px;
-                background:radial-gradient(ellipse at center,#fffefa,#fff7df);
+                background:radial-gradient(ellipse at center,#fff,#F1F3FA);
                 touch-action:none;
             }
 
@@ -1528,8 +1579,8 @@
             }
 
             .ld-buttons button.on,.ld-buttons button:hover {
-                background:#f2e3ad;
-                border-color:#d8bf7c;
+                background:#DDE3F7;
+                border-color:#7C8DD0;
             }
 
             @media(max-width:700px){.live-demo .ld-card {
@@ -1652,20 +1703,20 @@
             .sale-models .sale_video { position: relative; width: 100%; aspect-ratio: 1 / 1; background: var(--g900); overflow: hidden; }
             .sale-models .sale_video iframe,
             .sale-models .sale_video button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-            .sale-models .sale_video button { padding: 0; cursor: pointer; background: var(--p100); }
+            .sale-models .sale_video button { padding: 0; cursor: pointer; background: var(--navy-50); }
             .sale-models .sale_video img { width: 100%; height: 100%; object-fit: cover; }
             .sale-models .sale_play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #e62117; color: #fff; padding: 10px 20px; border-radius: 12px; }
-            .sale-models .sale_info { padding: 16px; background: var(--p100); flex: 1; }
-            .sale-models .sale_status { display: inline-block; padding: 4px 10px; border-radius: 20px; background: var(--p500); color: #fff; font-size: 12px; font-weight: 600; }
+            .sale-models .sale_info { padding: 16px; background: var(--navy-50); flex: 1; }
+            .sale-models .sale_status { display: inline-block; padding: 4px 10px; border-radius: 20px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 600; }
             .sale-models .sale_status.sold { background: var(--g500); }
             .sale-models .sale_name { margin: 8px 0; font-size: 18px; font-weight: 600; color: var(--g900); }
             .sale-models .sale_credit { font-size: 13px; color: var(--g600); }
-            .sale-models .sale_price { margin-top: 12px; padding-top: 10px; border-top: 1px dotted var(--p400); color: var(--p700); font-weight: 600; }
+            .sale-models .sale_price { margin-top: 12px; padding-top: 10px; border-top: 1px dotted var(--navy-300); color: var(--navy); font-weight: 600; }
             .sale-models .sale_controls { display: flex; align-items: center; justify-content: center; gap: 20px; }
-            .sale-models .sale_controls button { width: 40px; height: 40px; border: 2px solid var(--p500); border-radius: 50%; background: var(--p200); color: var(--p800); cursor: pointer; font-size: 22px; }
+            .sale-models .sale_controls button { width: 40px; height: 40px; border: 2px solid var(--navy); border-radius: 50%; background: var(--navy-100); color: var(--navy); cursor: pointer; font-size: 22px; }
             .sale-models .sale_controls button:disabled { opacity: .4; cursor: default; }
             .sale-models .sale_pagination { position: static; width: auto; }
-            .sale-models .swiper-pagination-bullet-active { background: var(--p600); }
+            .sale-models .swiper-pagination-bullet-active { background: var(--navy); }
             @media (max-width: 780px) {
                 .sale-models .sale_intro { font-size: 3.077vw; }
                 .sale-models .sale_info { padding: 12px; }
@@ -2093,7 +2144,7 @@
                         <h3 class="con_tt mona">기본 옵션</h3>
                         <div class="con">
                             <ul class="dot_li price_li">
-                                <li><p class="txt">LD 전신 ★할인중★</p>
+                                <li><p class="txt">LD 전신 <span class="sale">할인중</span></p>
                                     <p class="num"><s>800,000￦</s> ☞ 700,000￦</p></li>
                                 <li><p class="txt">LD 반신</p><p class="num">500,000</p></li>
                                 <li><p class="txt">SD/마스코트</p><p class="num">150,000+</p></li>
@@ -2158,7 +2209,7 @@
 					
                             <!-- VBridger 패키지 -->
                             <div class="con package_special" style="
-                            border:2px solid #FFE082;
+                            border:2px solid #C5CEE8;
                             border-radius:16px;
                             background:#FFFFFF;
                             padding:30px;
@@ -2167,7 +2218,7 @@
                                 <div class="package_head">
                                     <div class="package_info">
                                         <span class="package_badge mona">BEST</span>
-                                        <p class="package_name mona">Vbridger 패키지 ★할인중★</p>
+                                        <p class="package_name mona">Vbridger 패키지 <span class="sale">할인중</span></p>
                                         <p class="package_copy">아이폰 유저 추천! 페이셜 트래킹을 더욱 섬세하게 활용하고 싶은 분께 추천드립니다.</p>
                                     </div>
 					
@@ -2190,14 +2241,14 @@
 					
                             <!-- 가치코이 패키지 -->
                             <div class="con package_special" style="
-                            border:2px solid #FFE082;
+                            border:2px solid #C5CEE8;
                             border-radius:16px;
                             background:#FFFFFF;
                             padding:30px;
                             ">
                                 <div class="package_head">
                                     <div class="package_info">
-                                        <p class="package_name mona">가치코이 패키지 ★할인중★</p>
+                                        <p class="package_name mona">가치코이 패키지 <span class="sale">할인중</span></p>
                                         <p class="package_copy">시청자와 거리가 가까워져봅시다!</p>
                                     </div>
 					
