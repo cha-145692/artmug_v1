@@ -2006,6 +2006,12 @@ em { background: #fff1c4; color: var(--navy); }
     background: #fff; border: 1px solid var(--gallery-card-line); box-shadow: var(--gallery-shadow); border-radius: 10px;
     padding: 26px 18px; text-align: center;
 }
+/* 직접 추가한 SD 샘플 이미지: 원본 비율 유지, 모바일에서는 카드 폭에 맞춤 */
+.sd-commission-preview {
+    display: block; max-width: 100%; height: auto;
+    margin: 0 auto 16px; border-radius: 8px;
+}
+.sd-commission-preview[hidden] { display: none; }
 .sd-commission-card p { color: var(--gallery-ink); font-size: 15px; margin: 0 0 15px; }
 .sd-commission-link {
     display: inline-flex; justify-content: center; align-items: center; gap: 10px;
