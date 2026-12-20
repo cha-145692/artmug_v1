@@ -1124,7 +1124,7 @@ document.querySelectorAll('.price .package_price').forEach(function(price) {
     if (!Number.isFinite(savings) || savings <= 0) return;
     const badge = document.createElement('span');
     badge.className = 'package_savings';
-    badge.textContent = savings.toLocaleString('ko-KR') + '원 할인';
+    badge.textContent = savings.toLocaleString('ko-KR') + ' ￦ 할인';
     price.append(badge);
 });
 </script>
@@ -1135,7 +1135,7 @@ document.querySelectorAll('.price .package_price').forEach(function(price) {
     if (!root) return;
     const $ = id => document.getElementById(id);
     const form = $('quote-form'), copyButton = $('quote-copy');
-    const money = amount => amount.toLocaleString('ko-KR') + '원';
+    const money = amount => amount.toLocaleString('ko-KR') + '￦';
     // Read the visible current prices rather than keeping a duplicate price list.
     function parsePrice(text) {
         const matches = String(text).match(/\d[\d,]*/g);
