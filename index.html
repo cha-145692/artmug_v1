@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/monas.css">
-        <link rel="stylesheet" href="./style/common.css?v=9">
+        <link rel="stylesheet" href="./style/common.css?v=10">
     </head>
     <body>
         <header class="gallery-header">
@@ -828,14 +828,6 @@
                     <div class="sec_con">
                         <p class="quote-intro">신청자 정보를 입력하고 원하는 옵션을 선택한 후, 견적을 복사해 문의해 주세요.</p>
                         <form id="quote-form" class="quote-form">
-                            <div class="quote-mobile-bar">
-                                <div class="quote-mobile-amount">
-                                    <span id="quote-mobile-label" class="quote-mobile-label">예상 견적</span>
-                                    <output id="quote-mobile-total" class="quote-mobile-total" aria-live="polite">—</output>
-                                </div>
-                                <button id="quote-mobile-copy" type="button" disabled aria-describedby="quote-mobile-status">견적 복사</button>
-                                <p id="quote-mobile-status" class="quote-mobile-status" role="status">개인/기업과 방송장비를 선택해 주세요.</p>
-                            </div>
                             <div class="quote-layout">
                                 <div class="quote-settings">
                                     <fieldset class="con_wrap quote-group">
@@ -904,6 +896,14 @@
                                     <button type="reset" class="quote-reset">선택 초기화</button>
                                     <p id="quote-status" role="status" class="quote-status"></p>
                                 </div>
+                            </div>
+                            <div class="quote-mobile-bar">
+                                <div class="quote-mobile-amount">
+                                    <span id="quote-mobile-label" class="quote-mobile-label">예상 견적</span>
+                                    <output id="quote-mobile-total" class="quote-mobile-total" aria-live="polite">—</output>
+                                </div>
+                                <button id="quote-mobile-copy" type="button" disabled aria-describedby="quote-mobile-status">견적 복사</button>
+                                <p id="quote-mobile-status" class="quote-mobile-status" role="status">개인/기업과 방송장비를 선택해 주세요.</p>
                             </div>
                         </form>
                         <noscript>견적 계산기를 사용하려면 JavaScript를 활성화해 주세요.</noscript>
@@ -1008,6 +1008,7 @@ document.addEventListener('DOMContentLoaded', function(){
             swiper: sl_portfolio_thumb,
         },
         effect:'fade',
+        fadeEffect: { crossFade: true },
     });
 
 })
