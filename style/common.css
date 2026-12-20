@@ -2101,3 +2101,100 @@ section .con_wrap:not(.package_full),
         right: 8px;
     }
 }
+
+
+/* 소제목 — 견적 계산기의 상단 겹침 스타일을 샘플·가격·공지에 통일 */
+.sample .sec_con > .con_wrap,
+.price .sec_con > .con_wrap:not(.package_full),
+.notice .sec_con > .con_wrap {
+    position: relative;
+    margin-top: 22px;
+    padding-top: 22px;
+    overflow: visible;
+}
+.sample .sec_con > .con_wrap > .con_tt,
+.price .sec_con > .con_wrap > .con_tt,
+.notice .sec_con > .con_wrap > .con_tt {
+    position: absolute;
+    z-index: 1;
+    top: -19px;
+    bottom: auto;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+/* 추천 패키지는 별도 래퍼에 그림자를 넣지 않고, 첫 카드에 제목을 겹침 */
+.price .sec_con > .package_full {
+    position: relative;
+    margin-top: 22px;
+    overflow: visible;
+}
+.price .package_full > .gallery-packages {
+    padding-top: 0;
+}
+.price .package_full .package_special:first-child {
+    padding-top: 39px;
+}
+
+/* 모바일 — 카드의 실제 바깥 공간을 확보하여 그림자가 프레임에 잘리지 않게 함 */
+@media (max-width: 780px) {
+    :root {
+        --gallery-shadow: 0 0 8px 2px rgba(25, 44, 75, .15);
+    }
+    /* 현재 HTML은 section이 body 바로 아래에 배치되는 구조 */
+    body > section[id] {
+        margin-left: 12px;
+        margin-right: 12px;
+        width: auto;
+        min-width: 0;
+        max-width: calc(100% - 24px);
+    }
+    #container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    section[id], section[id] > .sec_con {
+        overflow: visible;
+    }
+    /* 바깥 래퍼가 아닌 실제 카드들의 양끝을 맞춤 */
+    .sample .sec_con,
+    .notice .sec_con,
+    .price .sec_con,
+    .live-demo .sec_con,
+    .quote-calculator .sec_con,
+    .sd-commission .sec_con,
+    .partner .sec_con {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .sample .sec_con > .con_wrap > .con_tt,
+    .price .sec_con > .con_wrap > .con_tt,
+    .notice .sec_con > .con_wrap > .con_tt {
+        left: 8px;
+        right: 8px;
+    }
+    .price .package_full .package_special:first-child {
+        padding-top: 31px;
+    }
+    /* Swiper는 슬라이드 자체의 클리핑을 유지하되 그림자용 여유를 둠 */
+    .sale-models .sale_swiper {
+        width: calc(100% + 24px);
+        margin: -12px -12px 0;
+        padding: 12px;
+        overflow: hidden;
+    }
+    .partner_card_grid {
+        gap: 12px;
+    }
+    section .con_wrap:not(.package_full),
+    .reservation .sec_con, .portfolio .sec_con, .process .sec_con,
+    .sale-models .sale_card, .live-demo .ld-card,
+    .price .package_full .package_special, .partner_card,
+    .quote-calculator .quote-group, .quote-summary, .sd-commission-card {
+        box-shadow: var(--gallery-shadow);
+    }
+}
