@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/monas.css">
-        <link rel="stylesheet" href="./style/common.css?v=10">
+        <link rel="stylesheet" href="./style/common.css?v=13">
     </head>
     <body>
         <header class="gallery-header">
@@ -431,7 +431,7 @@
                         <h3 class="con_tt mona">기본 옵션</h3>
                         <div class="con">
                             <ul class="dot_li price_li">
-                                <li data-quote-key="ld-full"><p class="txt">LD 전신 ★할인중★</p>
+                                <li data-quote-key="ld-full"><p class="txt">LD 전신 <span class="sale-highlight">★할인중★</span></p>
                                     <p class="num"><s>800,000￦</s> ☞ 700,000￦</p></li>
                                 <li data-quote-key="ld-half"><p class="txt">LD 반신</p><p class="num">500,000</p></li>
                                 <li data-quote-key="sd"><p class="txt">SD/마스코트</p><p class="num">150,000+</p></li>
@@ -500,7 +500,7 @@
                                 <div class="package_head">
                                     <div class="package_info">
                                         <span class="package_badge mona">BEST</span>
-                                        <p class="package_name mona">Vbridger 패키지 ★할인중★</p>
+                                        <p class="package_name mona">Vbridger 패키지 <span class="sale-highlight">★할인중★</span></p>
                                         <p class="package_copy">아이폰 유저 추천! 페이셜 트래킹을 더욱 섬세하게 활용하고 싶은 분께 추천드립니다.</p>
                                     </div>
 					
@@ -525,7 +525,7 @@
                             <div class="con package_special" data-quote-key="gpackage">
                                 <div class="package_head">
                                     <div class="package_info">
-                                        <p class="package_name mona">가치코이 패키지 ★할인중★</p>
+                                        <p class="package_name mona">가치코이 패키지 <span class="sale-highlight">★할인중★</span></p>
                                         <p class="package_copy">시청자와 거리가 가까워져봅시다!</p>
                                     </div>
 					
@@ -897,19 +897,24 @@
                                     <p id="quote-status" role="status" class="quote-status"></p>
                                 </div>
                             </div>
-                            <div class="quote-mobile-bar">
-                                <div class="quote-mobile-amount">
-                                    <span id="quote-mobile-label" class="quote-mobile-label">예상 견적</span>
-                                    <output id="quote-mobile-total" class="quote-mobile-total" aria-live="polite">—</output>
-                                </div>
-                                <button id="quote-mobile-copy" type="button" disabled aria-describedby="quote-mobile-status">견적 복사</button>
-                                <p id="quote-mobile-status" class="quote-mobile-status" role="status">개인/기업과 방송장비를 선택해 주세요.</p>
-                            </div>
                         </form>
                         <noscript>견적 계산기를 사용하려면 JavaScript를 활성화해 주세요.</noscript>
                     </div>
                 </section>
                 <!-- // 견적 계산기 -->
+
+                <!-- SD 고정틀 커미션 -->
+                <section class="sd-commission" id="sd-commission">
+                    <h3 class="sec_tit mona"><span class="gallery-heading-label">SD 고정틀 커미션<span class="gallery-english">SD COMMISSION</span></span></h3>
+                    <div class="sec_con">
+                        <div class="sd-commission-card">
+                            <p>SD 고정틀 커미션은 아트머그에서 신청하실 수 있습니다.</p>
+                            <a class="sd-commission-link" href="https://artmug.kr/m/index.php?channel=view&amp;uid=62198" target="_blank" rel="noopener noreferrer">SD 고정틀 커미션 신청하기 <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </section>
+                <!-- // SD 고정틀 커미션 -->
+
 
 
             </div>
@@ -1085,7 +1090,7 @@ if(motion&&typeof motion.update==='function'){
     const root = document.getElementById('quote-calculator');
     if (!root) return;
     const $ = id => document.getElementById(id);
-    const form = $('quote-form'), copyButton = $('quote-copy'), mobileCopy = $('quote-mobile-copy');
+    const form = $('quote-form'), copyButton = $('quote-copy');
     const money = amount => amount.toLocaleString('ko-KR') + '원';
     // Read the visible current prices rather than keeping a duplicate price list.
     function parsePrice(text) {
@@ -1215,8 +1220,8 @@ if(motion&&typeof motion.update==='function'){
         const total = money(subtotal) + (minimum ? '~' : '') + (unknown ? ' + 별도 문의' : '');
         $('quote-total-label').textContent=totalLabel;
         $('quote-total').textContent=total;
-        $('quote-mobile-label').textContent=totalLabel;
-        $('quote-mobile-total').textContent=total;
+
+
         $('quote-breakdown').replaceChildren(...entries.map(x=>{
             const row=el('li');
             row.append(el('span','',x.name+(x.unit ? ' × '+x.qty+x.unit : '')),el('span','',priceText(x,x.qty)));
@@ -1236,16 +1241,16 @@ if(motion&&typeof motion.update==='function'){
         ].join('\n');
         const complete=applicantComplete(applicant);
         copyButton.disabled=!complete;
-        mobileCopy.disabled=false;
+
         $('quote-required-note').hidden=complete;
         $('quote-status').textContent='';
-        $('quote-mobile-status').textContent=complete ? '' : '개인/기업과 방송장비를 선택한 뒤 복사할 수 있어요.';
+
     }
     async function copyQuote() {
         if (!applicantComplete(getApplicant())) {
             const applicant=getApplicant();
             const missing=!applicant.client ? $('quote-client') : $('quote-device');
-            $('quote-mobile-status').textContent='필수 항목을 먼저 선택해 주세요.';
+            $('quote-status').textContent='필수 항목을 먼저 선택해 주세요.';
             missing.scrollIntoView({block:'center'});
             missing.focus();
             if (typeof form.reportValidity === 'function') form.reportValidity();
@@ -1260,7 +1265,7 @@ if(motion&&typeof motion.update==='function'){
         }
         const message=copied?'견적 문의 내용이 복사되었습니다!':'자동 복사가 어려워요. 문의용 문구를 선택해 복사해 주세요.';
         $('quote-status').textContent=message;
-        $('quote-mobile-status').textContent=message;
+
     }
     try {
         build();
@@ -1269,14 +1274,14 @@ if(motion&&typeof motion.update==='function'){
         form.addEventListener('reset',()=>setTimeout(render,0));
         form.addEventListener('submit',e=>e.preventDefault());
         copyButton.addEventListener('click',copyQuote);
-        mobileCopy.addEventListener('click',copyQuote);
+
         render();
     } catch(error) {
         console.error(error);
         $('quote-status').textContent='가격표를 확인할 수 없습니다. 견적은 직접 문의해 주세요.';
         copyButton.disabled=true;
-        mobileCopy.disabled=true;
-        $('quote-mobile-status').textContent='가격표를 확인할 수 없습니다. 직접 문의해 주세요.';
+
+
     }
 })();
 </script>
