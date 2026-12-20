@@ -1758,7 +1758,14 @@ section .con_wrap .con_tt::before { content: ""; display: block; flex: 0 0 4px; 
 .reserve_caption { color: var(--g500); font-size: 12px; }
 .portfolio .sec_con { padding: 22px; gap: 14px; overflow: hidden; }
 .portfolio .video { border-radius: 8px; background: var(--gallery-media); }
-.portfolio .sl_portfolio .desc { background: transparent; padding: 14px 6px; }
+/* Fade 중에도 이전 슬라이드 제목과 크레딧이 겹치지 않도록 처리 */
+.portfolio .sl_portfolio .desc { background: var(--gallery-card); padding: 14px 6px; }
+.portfolio .sl_portfolio.swiper-initialized .swiper-slide:not(.swiper-slide-active) .desc {
+    visibility: hidden;
+}
+.portfolio .sl_portfolio.swiper-initialized .swiper-slide-active .desc {
+    visibility: visible;
+}
 .portfolio .sl_portfolio .desc .tit { font-size: 19px; color: var(--navy); }
 .portfolio .sl_portfolio .btn { left: 10px; right: 10px; pointer-events: none; }
 .portfolio .sl_portfolio .btn button, .portfolio .sl_portfolio .btn button.prev { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--gallery-line); background: #fff; color: var(--navy); pointer-events: auto; box-shadow: 0 2px 8px #192c4b18; }
@@ -1954,7 +1961,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 .quote-required-note[hidden] { display: none; }
 @media (max-width: 420px) { .quote-info-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; } }
 
-/* 모바일: 긴 옵션 목록을 내려가도 합계와 복사 버튼을 바로 확인 */
+/* 모바일: 화면 하단에 합계와 복사 버튼 고정 */
 .quote-mobile-bar { display: none; }
 @media (max-width: 780px) {
     #quote-calculator, #quote-calculator .sec_con, #quote-form {
@@ -1966,10 +1973,11 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
     #quote-calculator .quote-summary { display: block; height: auto; max-height: none; overflow: visible; visibility: visible; }
     #quote-calculator .quote-total, #quote-calculator #quote-copy { display: block; visibility: visible; }
     .quote-mobile-bar {
-        position: -webkit-sticky; position: sticky; top: 0; z-index: 4;
+        position: -webkit-sticky; position: sticky; top: auto; bottom: 0; z-index: 4;
         display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap;
-        padding: 12px; margin: 0 0 14px; box-sizing: border-box; width: 100%;
-        border-radius: 10px; background: var(--navy); color: #fff; box-shadow: 0 3px 10px #192c4b24;
+        padding: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        margin: 14px 0 0; box-sizing: border-box; width: 100%;
+        border-radius: 10px; background: var(--navy); color: #fff; box-shadow: 0 -3px 10px #192c4b24;
     }
     .quote-mobile-amount { flex: 1 1 130px; min-width: 0; }
     .quote-mobile-label { display: block; font-size: 11px; color: #dce5f0; }
@@ -1978,6 +1986,6 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
     #quote-mobile-copy:disabled { opacity: .55; cursor: default; }
     .quote-mobile-status { width: 100%; color: #fff; font-size: 11px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
     .quote-mobile-status:empty { display: none; }
-    #quote-client, #quote-device, #quote-message { scroll-margin-top: 125px; }
+    #quote-client, #quote-device, #quote-message { scroll-margin-top: 16px; scroll-margin-bottom: 125px; }
 }
 
