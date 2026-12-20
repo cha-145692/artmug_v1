@@ -1698,13 +1698,13 @@ body, body * { font-family: "SUIT", "Suit-R", "Malgun Gothic", sans-serif; }
 .mona { font-family: var(--font); }
 #container { width: 100%; max-width: 1060px; background: white; padding: 38px 30px 70px; box-sizing: border-box; }
 img { max-width: 100%; }
-.gallery-header { text-align: center; padding: 26px 18px 16px; border-bottom: 1px solid var(--gallery-line); background: white; }
+.gallery-header { text-align: center; padding: 22px 18px; border-bottom: 1px solid var(--gallery-line); background: white; }
 .gallery-brand { color: var(--navy); font-size: 25px; font-weight: 800; letter-spacing: .16em; line-height: 1.4; }
 .gallery-brand span { color: var(--yellow); }
-.gallery-header nav { position: static; background: transparent; padding: 0; margin-top: 12px; }
-.gallery-header .nav_li { display: flex; justify-content: center; align-items: center; gap: 26px; flex-wrap: wrap; }
-.gallery-header .nav_li li a { display: inline-block; color: #536178; font-size: 14px; font-weight: 600; line-height: 1.9; border-bottom: 2px solid transparent; }
-.gallery-header .nav_li li.on a, .gallery-header .nav_li li a:hover { color: var(--navy); border-bottom-color: var(--yellow); }
+
+
+
+
 .gallery-footer { background: var(--gallery-card); color: var(--navy); padding: 26px; text-align: center; }
 .gallery-footer .gallery-brand { font-size: 18px; }
 .gallery-footer p { font-size: 11px; letter-spacing: .12em; margin-top: 5px; }
@@ -1721,15 +1721,32 @@ section[id] { scroll-margin-top: 24px; }
 .profile .txt_sec .intro .tit { display: none; }
 .profile .txt_sec .intro p { margin-top: 8px; font-size: 15px; color: var(--gallery-ink); line-height: 1.7; }
 .reservation { margin-top: 32px; }
-section + section { margin-top: 58px; }
-section .sec_tit { width: 100%; padding: 0; text-align: center; background: none; font-size: 25px; font-weight: 800; color: var(--navy); line-height: 1.35; letter-spacing: -.025em; }
+section + section { margin-top: 78px; }
+section .sec_tit {
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+    width: 100%; padding: 0; margin: 0 0 24px;
+    text-align: center; background: none; font-size: 25px; font-weight: 800;
+    color: var(--navy); line-height: 1.35; letter-spacing: -.025em;
+}
+section .sec_tit::before, section .sec_tit::after {
+    content: ""; height: 2px; flex: 1 1 0; min-width: 12px;
+    background: var(--navy); border-radius: 2px;
+}
+section .sec_tit .gallery-heading-label { display: block; flex: 0 1 auto; min-width: 0; }
+section .sec_tit .gallery-heading-label::after {
+    content: ""; display: block; width: 34px; height: 3px;
+    border-radius: 2px; background: var(--yellow); margin: 10px auto 0;
+}
 section .sec_tit .gallery-english { display: block; font-size: 11px; font-weight: 600; letter-spacing: .19em; margin-top: 7px; color: var(--navy); }
-section .sec_tit::after { content: ""; display: block; height: 3px; width: 34px; border-radius: 2px; background: var(--yellow); margin: 12px auto 24px; }
 section .sec_con { background: var(--gallery-card); border: 0; border-radius: 14px; padding: 22px; margin-top: 0; box-shadow: none; gap: 18px; min-width: 0; }
 section .con_wrap { box-shadow: none; border: 1px solid var(--gallery-line); border-radius: 10px; background: #fff; min-width: 0; }
-section .con_wrap .con_tt { padding: 14px 18px; background: #fff; border-bottom: 1px solid var(--gallery-line); color: var(--navy); text-align: left; font-size: 18px; font-weight: 800; }
+section .con_wrap .con_tt {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 18px; background: var(--navy); border-bottom: 0;
+    color: #fff; text-align: left; font-size: 18px; font-weight: 800;
+}
 section .con_wrap .con { padding: 20px; }
-section .con_wrap .con_tt::before { content: ""; display: inline-block; background: var(--yellow); width: 5px; height: 15px; border-radius: 2px; margin-right: 9px; vertical-align: -1px; }
+section .con_wrap .con_tt::before { content: ""; display: block; flex: 0 0 4px; height: 18px; border-radius: 2px; background: var(--yellow); }
 .reservation .sec_con { padding: 18px; gap: 10px; }
 .reserve_slots { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .reserve_slots li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px 4px; border: 0; border-radius: 8px; background: #fff; }
@@ -1768,13 +1785,18 @@ section .con_wrap .con_tt::before { content: ""; display: inline-block; backgrou
 .ld-msg { color: var(--g600); }
 .ld-buttons button { border-color: var(--gallery-line); background: white; color: var(--navy); }
 .ld-buttons button.on, .ld-buttons button:hover { background: var(--navy); border-color: var(--navy); color: white; }
-.sample .sample_li { align-items: center; gap: 14px; }
-.sample .sample_li img { display: block; height: auto; border-radius: 6px; }
+/* Sample grid: 3 columns on desktop, 1 on mobile except Face. */
+.sample .sample_li {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start; justify-content: stretch; gap: 14px;
+}
+.sample .sample_li li, .sample .face .sample_li li { width: 100%; min-width: 0; margin: 0; }
+.sample .sample_li img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 6px; }
 .price .sec_con { flex-direction: row; gap: 14px; flex-wrap: wrap; background: transparent; padding: 0; }
 .price .sec_con > .con_wrap { flex: 1 1 calc(50% - 7px); background: var(--gallery-card); border: 0; }
-.price .sec_con > .con_wrap .con_tt { background: transparent; }
+.price .sec_con > .con_wrap .con_tt { background: var(--navy); color: #fff; }
 .price .sec_con > .package_full { flex: 0 0 100%; background: transparent; }
-.price .package_full > .con_tt { padding: 10px 0; }
+.price .package_full > .con_tt { padding: 14px 18px; border-radius: 10px; }
 .gallery-packages { padding: 12px 0 0; }
 .price_li li { align-items: baseline; gap: 5px 12px; padding: 9px 0; border-bottom: 1px solid var(--gallery-line); margin-top: 0; }
 .price_li li:last-child { border: 0; }
@@ -1807,18 +1829,18 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 .request .con_wrap .btn_copy:hover { background: #29446b; }
 @media (max-width: 780px) {
     #container { padding: 24px 16px 46px; }
-    .gallery-header { padding: 20px 12px 12px; }
-    .gallery-header .nav_li { gap: 8px 15px; }
-    .gallery-header .nav_li li a { font-size: 12px; }
+    .gallery-header { padding: 18px 12px; }
+
+
     .profile { gap: 12px; padding: 10px 0 15px; }
     .profile .img_sec { width: 88px; height: 88px; }
     .profile .txt_sec .info .name { font-size: 32px; }
     .profile .txt_sec .info .job { font-size: 11px; }
     .profile .txt_sec .intro p { font-size: 13px; }
-    section + section { margin-top: 42px; }
-    section .sec_tit { font-size: 21px; }
+    section + section { margin-top: 54px; }
+    section .sec_tit { font-size: 21px; gap: 10px; margin-bottom: 18px; }
     section .sec_tit .gallery-english { font-size: 10px; }
-    section .sec_tit::after { margin-bottom: 18px; }
+    section .sec_tit .gallery-heading-label::after { margin-top: 8px; }
     section .sec_con, .portfolio .sec_con { padding: 12px; gap: 12px; }
     section .con_wrap .con_tt { padding: 12px; font-size: 16px; }
     section .con_wrap .con { padding: 12px; }
@@ -1835,7 +1857,8 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
     .portfolio .sl_portfolio .desc .tit { font-size: 16px; }
     .portfolio .sl_portfolio .desc p { font-size: 12px; }
     .sale-models .sec_con, .partner .sec_con, .price .sec_con { padding: 0; }
-    .sample .sample_li { gap: 9px; }
+    .sample .sample_li { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    .sample .face .sample_li { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .price .sec_con { flex-direction: column; }
     .price .sec_con > .con_wrap { flex: 0 0 auto; width: 100%; }
     .price .package_full .package_special { padding: 16px; }
@@ -1860,16 +1883,6 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
     <body>
         <header class="gallery-header">
             <div class="gallery-brand">DANCHUNG<span>.</span></div>
-            <nav aria-label="주 메뉴">
-                <ul class="nav_li">
-                    <li class="on"><a href="#portfolio">포트폴리오</a></li>
-                    <li><a href="#sample">리깅 샘플</a></li>
-                    <li><a href="#price">가격 안내</a></li>
-                    <li><a href="#process">작업 과정</a></li>
-                    <li><a href="#notice">공지사항</a></li>
-                    <li><a href="#request">의뢰 신청</a></li>
-                </ul>
-            </nav>
         </header>
         <div id="container">
 
@@ -1895,7 +1908,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 
             <!-- 예약 현황 -->
             <section class="reservation">
-                <h3 class="sec_tit mona">예약 현황<span class="gallery-english">RESERVATION</span></h3>
+                <h3 class="sec_tit mona"><span class="gallery-heading-label">예약 현황<span class="gallery-english">RESERVATION</span></span></h3>
 
                 <div class="sec_con">
 
@@ -1947,7 +1960,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 
             <!-- 포트폴리오 현황 -->
             <section class="portfolio nav_sec" id="portfolio">
-                <h3 class="sec_tit mona">포트폴리오<span class="gallery-english">PORTFOLIO</span></h3>
+                <h3 class="sec_tit mona"><span class="gallery-heading-label">포트폴리오<span class="gallery-english">PORTFOLIO</span></span></h3>
                 <div class="sec_con">
 
                     <!-- 포트폴리오 큰 슬라이드 -->
@@ -2036,7 +2049,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 
             <!-- 판매 모델 -->
             <section class="sale-models" id="sale-models">
-                <h3 class="sec_tit mona">판매 모델<span class="gallery-english">AVAILABLE MODELS</span></h3>
+                <h3 class="sec_tit mona"><span class="gallery-heading-label">판매 모델<span class="gallery-english">AVAILABLE MODELS</span></span></h3>
                 <div class="sec_con">
 
                     <div class="swiper sale_swiper">
@@ -2082,7 +2095,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 
 
             <section class="live-demo" id="live-demo">
-                <h3 class="sec_tit mona">리깅 체험<span class="gallery-english">LIVE2D DEMO</span></h3>
+                <h3 class="sec_tit mona"><span class="gallery-heading-label">리깅 체험<span class="gallery-english">LIVE2D DEMO</span></span></h3>
                 <div class="sec_con">
                     <div class="ld-card">
                         <div class="ld-head">
@@ -2136,7 +2149,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 
             <!-- 리깅 샘플 -->
             <section class="sample nav_sec" id="sample">
-                <h3 class="sec_tit mona">리깅 샘플<span class="gallery-english">RIGGING SAMPLES</span></h3>
+                <h3 class="sec_tit mona"><span class="gallery-heading-label">리깅 샘플<span class="gallery-english">RIGGING SAMPLES</span></span></h3>
                 <div class="sec_con">
 
                     <!--
@@ -2282,7 +2295,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 
             <!-- 가격 안내 -->
             <section class="price nav_sec" id="price">
-                <h3 class="sec_tit mona">가격 안내<span class="gallery-english">PRICE LIST</span></h3>
+                <h3 class="sec_tit mona"><span class="gallery-heading-label">가격 안내<span class="gallery-english">PRICE LIST</span></span></h3>
                 <div class="sec_con">
 
                     <div class="con_wrap">
@@ -2405,12 +2418,13 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
                             </div>
                         </div>
                     </div>
-                </section>
+                </div>
+            </section>
                 <!-- // 가격 안내 -->
 
                 <!-- 작업 과정 -->
                 <section class="process nav_sec" id="process">
-                    <h3 class="sec_tit mona">작업 과정<span class="gallery-english">PROCESS</span></h3>
+                    <h3 class="sec_tit mona"><span class="gallery-heading-label">작업 과정<span class="gallery-english">PROCESS</span></span></h3>
                     <div class="sec_con">
                         <ul class="process_li rolling">
                             <li class="mona on">의뢰서 및 PSD 전달</li>
@@ -2426,7 +2440,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 
                 <!-- 공지사항 -->
                 <section class="notice nav_sec" id="notice">
-                    <h3 class="sec_tit mona">공지사항<span class="gallery-english">NOTICE</span></h3>
+                    <h3 class="sec_tit mona"><span class="gallery-heading-label">공지사항<span class="gallery-english">NOTICE</span></span></h3>
                     <div class="sec_con">
 
                         <div class="con_wrap">
@@ -2570,7 +2584,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 
                 <!-- 협업 작가 -->
                 <section class="partner">
-                    <h3 class="sec_tit mona">협업 작가<span class="gallery-english">PARTNERS</span></h3>
+                    <h3 class="sec_tit mona"><span class="gallery-heading-label">협업 작가<span class="gallery-english">PARTNERS</span></span></h3>
                     <div class="sec_con">
                         <div class="partner_intro">
                             <h4 class="mona">일러스트 작가님</h4>
@@ -2680,7 +2694,7 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
 
                 <!-- 의뢰 신청 양식 -->
                 <section class="request nav_sec" id="request">
-                    <h3 class="sec_tit mona">의뢰 신청 양식<span class="gallery-english">REQUEST</span></h3>
+                    <h3 class="sec_tit mona"><span class="gallery-heading-label">의뢰 신청 양식<span class="gallery-english">REQUEST</span></span></h3>
                     <div class="sec_con">
 
                         <div class="con_wrap">
@@ -2814,49 +2828,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 })
 
-
-function scroll_to_anchor(id) {
-    const target = document.getElementById(id);
-    if (!target) return;
-
-    const offset = 80;
-    const rect = target.getBoundingClientRect();
-    const top = rect.top + window.scrollY - offset;
-
-    window.scrollTo({
-        top: top,
-        behavior: 'smooth'
-    });
-}
-
-
-var sections = document.querySelectorAll('.nav_sec');
-var cateItems = document.querySelectorAll('nav li')
-window.addEventListener('scroll', () => {
-    const winScr = window.scrollY;
-    let activeIdx = -1;
-
-    sections.forEach((section, idx) => {
-        const currentTop = section.offsetTop - 120;
-        const nextTop = (idx + 1 < sections.length)
-        ? sections[idx + 1].offsetTop
-        : Infinity;
-
-        if (winScr >= currentTop && winScr < nextTop) {
-        activeIdx = idx;
-        }
-    });
-
-    if (winScr < sections[0].offsetTop) {
-        activeIdx = 0;
-    }
-
-    cateItems.forEach(item => item.classList.remove('on'));
-
-    if (activeIdx !== -1 && cateItems[activeIdx]) {
-        cateItems[activeIdx].classList.add('on');
-    }
-});</script>
+</script>
         <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
 
         <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
