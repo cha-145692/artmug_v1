@@ -1683,7 +1683,7 @@ nav .nav_li li button {
     --navy: #192c4b;
     --yellow: #f5cc49;
     --sale-yellow: #ffc107;
-    --gallery-shadow: 0 3px 8px rgba(25, 44, 75, .15);
+    --gallery-shadow: 0 0 8px 2px rgba(25, 44, 75, .15);
     --gallery-card-line: #edf0f4;
     --gallery-bg: #ffffff;
     --gallery-card: #f3f5f8;
@@ -1702,7 +1702,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--gallery-bg); color: var(--gallery-ink); }
 body, body * { font-family: "SUIT", "Suit-R", "Malgun Gothic", sans-serif; }
 .mona { font-family: var(--font); }
-#container { width: 100%; max-width: 1060px; background: white; padding: 38px 30px 70px; box-sizing: border-box; }
+#container { width: 100%; max-width: 1060px; background: white; padding: 38px 30px 70px; box-sizing: border-box; overflow: visible; }
 img { max-width: 100%; }
 .gallery-header { text-align: center; padding: 22px 18px; border-bottom: 1px solid var(--gallery-line); background: white; }
 .gallery-brand { color: var(--navy); font-size: 25px; font-weight: 800; letter-spacing: .16em; line-height: 1.4; }
@@ -1712,7 +1712,7 @@ img { max-width: 100%; }
 
 
 a:focus-visible, button:focus-visible { outline: 3px solid #b48b0e; outline-offset: 3px; }
-section[id] { scroll-margin-top: 24px; }
+section[id] { scroll-margin-top: 24px; overflow: visible; }
 .profile { display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: center; padding: 14px 10px 24px; }
 .profile .img_sec { position: relative; width: 116px; height: 116px; background: var(--gallery-card); border-radius: 50%; flex: 0 0 auto; margin: 0 auto; }
 .profile .img_sec img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
@@ -1738,7 +1738,7 @@ section .sec_tit::before, section .sec_tit::after {
 section .sec_tit .gallery-heading-label { display: block; flex: 0 1 auto; min-width: 0; }
 section .sec_tit .gallery-heading-label::after { content: none; }
 section .sec_tit .gallery-english { display: block; font-size: 11px; font-weight: 600; letter-spacing: .19em; margin-top: 7px; color: var(--navy); }
-section .sec_con { background: #fff; border: 0; border-radius: 14px; padding: 22px; margin-top: 0; box-shadow: none; gap: 18px; min-width: 0; }
+section .sec_con { background: #fff; border: 0; border-radius: 14px; padding: 22px; margin-top: 0; box-shadow: none; gap: 18px; min-width: 0; overflow: visible; }
 section .con_wrap { box-shadow: var(--gallery-shadow); border: 1px solid var(--gallery-card-line); border-radius: 10px; background: #fff; min-width: 0; }
 /* 소제목 — 노란 탭과 연결된 가로 구분선 */
 section .con_wrap .con_tt {
@@ -1765,7 +1765,7 @@ section .con_wrap .con_tt::before { content: none; }
 .reserve_slots .star::before { content: "☆"; font-size: 24px; line-height: 1; }
 .reserve_slots .star.fill::before { content: "★"; color: var(--yellow); }
 .reserve_caption { color: var(--g500); font-size: 12px; }
-.portfolio .sec_con { padding: 22px; gap: 14px; overflow: hidden; }
+.portfolio .sec_con { padding: 22px; gap: 14px; overflow: visible; }
 .portfolio .video { border-radius: 8px; background: var(--gallery-media); }
 /* 포트폴리오: 좌우 슬라이드 전환, 영상 재생 전 썸네일 드래그 */
 .portfolio .sl_portfolio { overflow: hidden; }
@@ -1803,11 +1803,11 @@ section .con_wrap .con_tt::before { content: none; }
 .portfolio .sl_portfolio_thumb .swiper-slide-thumb-active { border-color: var(--navy); }
 .portfolio .sl_portfolio_thumb .swiper-slide::after { background: #192c4b55; }
 .portfolio .sl_portfolio_thumb .swiper-slide-thumb-active::after { background: none; }
-/* 카드 그림자가 슬라이더 바깥에서 잘리지 않도록 8px만 여유 공간 확보 */
+/* 카드 그림자가 슬라이더 바깥에서 잘리지 않도록 10px 여유 공간 확보 */
 .sale-models .sec_con, .partner .sec_con { background: transparent; padding: 0; overflow: visible; }
 .sale-models .sale_swiper {
-    box-sizing: border-box; width: calc(100% + 16px);
-    margin: -8px -8px 0; padding: 8px;
+    box-sizing: border-box; width: calc(100% + 20px);
+    margin: -10px -10px 0; padding: 10px;
     overflow: hidden;
 }
 .sale-models .sale_card { padding: 8px; }
