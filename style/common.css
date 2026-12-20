@@ -1683,7 +1683,7 @@ nav .nav_li li button {
     --navy: #192c4b;
     --yellow: #f5cc49;
     --sale-yellow: #ffc107;
-    --gallery-shadow: 0 2px 7px rgba(25, 44, 75, .06);
+    --gallery-shadow: 0 3px 8px rgba(25, 44, 75, .15);
     --gallery-card-line: #edf0f4;
     --gallery-bg: #ffffff;
     --gallery-card: #f3f5f8;
@@ -1803,7 +1803,13 @@ section .con_wrap .con_tt::before { content: none; }
 .portfolio .sl_portfolio_thumb .swiper-slide-thumb-active { border-color: var(--navy); }
 .portfolio .sl_portfolio_thumb .swiper-slide::after { background: #192c4b55; }
 .portfolio .sl_portfolio_thumb .swiper-slide-thumb-active::after { background: none; }
-.sale-models .sec_con, .partner .sec_con { background: transparent; padding: 0; overflow: hidden; }
+/* 카드 그림자가 슬라이더 바깥에서 잘리지 않도록 8px만 여유 공간 확보 */
+.sale-models .sec_con, .partner .sec_con { background: transparent; padding: 0; overflow: visible; }
+.sale-models .sale_swiper {
+    box-sizing: border-box; width: calc(100% + 16px);
+    margin: -8px -8px 0; padding: 8px;
+    overflow: hidden;
+}
 .sale-models .sale_card { padding: 8px; }
 .sale-models .sale_video { background: var(--gallery-media); border-radius: 7px; }
 .sale-models .sale_info { background: #fff; padding: 12px 5px 6px; }
@@ -1887,7 +1893,7 @@ em { background: #fff1c4; color: var(--navy); }
 .request .con_wrap .btn_copy { margin: 20px 0 0; width: 100%; background: var(--yellow); border: 0; color: var(--navy); border-radius: 8px; padding: 14px; font-size: 16px; }
 .request .con_wrap .btn_copy:hover { background: #efbf35; }
 @media (max-width: 780px) {
-    #container { padding: 24px 8px 46px; }
+    #container { padding: 24px 12px 46px; }
     .gallery-header { padding: 18px 12px; }
 
 
@@ -2058,3 +2064,13 @@ em { background: #fff1c4; color: var(--navy); }
     .sd-commission-card p { font-size: 13px; }
     .sd-commission-link { width: 100%; padding: 12px 8px; font-size: 14px; }
 }
+
+/* 최종 카드 그림자 통일 (레이아웃용 바깥 래퍼에는 이중 그림자를 넣지 않음) */
+section .con_wrap:not(.package_full),
+.reservation .sec_con, .portfolio .sec_con, .process .sec_con,
+.sale-models .sale_card, .live-demo .ld-card,
+.price .package_full .package_special, .partner_card,
+.quote-calculator .quote-group, .quote-summary, .sd-commission-card {
+    box-shadow: var(--gallery-shadow);
+}
+
