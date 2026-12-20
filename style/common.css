@@ -682,9 +682,6 @@ img { max-width: 100%; }
 
 
 
-.gallery-footer { background: var(--gallery-card); color: var(--navy); padding: 26px; text-align: center; }
-.gallery-footer .gallery-brand { font-size: 18px; }
-.gallery-footer p { font-size: 11px; letter-spacing: .12em; margin-top: 5px; }
 a:focus-visible, button:focus-visible { outline: 3px solid #b48b0e; outline-offset: 3px; }
 section[id] { scroll-margin-top: 24px; }
 .profile { display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: center; padding: 14px 10px 24px; }
@@ -918,3 +915,15 @@ em, .fullbody_sale_badge { background: #fff1c4; color: var(--navy); }
     .quote-choice.has-quantity .quote-choice-name { flex: 1 1 62%; }
     .quote-choice.has-quantity .quote-quantity { margin-left: 23px; }
 }
+
+/* 견적 계산기 신청자 정보 */
+.quote-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 12px; }
+.quote-info-field { min-width: 0; display: flex; flex-direction: column; gap: 6px; color: var(--navy); font-size: 13px; font-weight: 700; }
+.quote-info-field > span { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; line-height: 1.5; }
+.quote-required { color: var(--navy); font-size: 10px; background: var(--yellow); padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+.quote-info-field input, .quote-info-field select { display: block; width: 100%; min-width: 0; min-height: 41px; box-sizing: border-box; padding: 9px 8px; border: 1px solid var(--gallery-line); border-radius: 7px; background: #fff; color: var(--navy); font-size: 13px; font-weight: 400; }
+.quote-info-field input:focus, .quote-info-field select:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+.quote-info-field input::placeholder { color: #758196; }
+.quote-required-note { margin-top: 9px; color: #f5cc49; font-size: 12px; line-height: 1.55; text-align: center; }
+.quote-required-note[hidden] { display: none; }
+@media (max-width: 420px) { .quote-info-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; } }
