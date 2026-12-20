@@ -36,7 +36,7 @@
             
 
             <!-- 예약 현황 -->
-            <section class="reservation">
+            <section class="reservation" id="reservation">
                 <h3 class="sec_tit mona"><span class="gallery-heading-label">예약 현황<span class="gallery-english">RESERVATION</span></span></h3>
 
                 <div class="sec_con">
@@ -713,7 +713,7 @@
                 <!-- // 공지사항 -->
 
                 <!-- 협업 작가 -->
-                <section class="partner">
+                <section class="partner" id="partner">
                     <h3 class="sec_tit mona"><span class="gallery-heading-label">협업 작가<span class="gallery-english">PARTNERS</span></span></h3>
                     <div class="sec_con">
                         <div class="partner_intro">
@@ -1332,6 +1332,32 @@ document.querySelectorAll('.price .package_price').forEach(function(price) {
 
 
     }
+})();
+</script>
+<script>
+// 아트머그 커스텀 메뉴와 Netlify 상세 페이지의 안전한 섹션 이동 연동.
+(function () {
+    const allowedSections = new Set([
+        'reservation', 'portfolio', 'sale-models', 'sample',
+        'price', 'notice', 'partner', 'quote-calculator'
+    ]);
+    const allowedOrigins = new Set(['https://artmug.kr', 'https://www.artmug.kr']);
+    window.addEventListener('message', function (event) {
+        if (!allowedOrigins.has(event.origin) || event.source !== window.parent) return;
+        const data = event.data;
+        if (!data || data.type !== 'dc-menu:request-section' ||
+            !allowedSections.has(data.section) || !Number.isSafeInteger(data.requestId)) return;
+        const section = document.getElementById(data.section);
+        if (!section) return;
+        const offset = section.getBoundingClientRect().top;
+        if (!Number.isFinite(offset)) return;
+        event.source.postMessage({
+            type: 'dc-menu:section-offset',
+            section: data.section,
+            requestId: data.requestId,
+            offset: offset
+        }, event.origin);
+    });
 })();
 </script>
 </body>
