@@ -1445,6 +1445,7 @@ nav .nav_li li button {
     color:#41404a;
 }
 
+
 .ld-head {
     margin-bottom:18px;
 }
@@ -1823,7 +1824,7 @@ section .con_wrap .con_tt::before { content: none; }
 .live-demo .ld-card { background: white; box-shadow: var(--gallery-shadow); border: 1px solid var(--gallery-card-line); border-radius: 10px; color: var(--navy); }
 .ld-eyebrow, .ld-head h4 { color: var(--navy); }
 .ld-head p, .ld-bottom p, .live-demo .ld-disclaimer, .live-demo .ld-info .ld-disclaimer { color: var(--g600); }
-.ld-stage { background: radial-gradient(ellipse at center, #fff, var(--gallery-media)); border: 1px solid var(--gallery-line); }
+.ld-stage { background: radial-gradient(ellipse at center, #fff, #e2dceb); border: 1px solid #d7cfe3; }
 .ld-msg { color: var(--g600); }
 .ld-buttons button { border-color: var(--gallery-line); background: white; color: var(--navy); }
 .ld-buttons button.on { background: var(--yellow); border-color: var(--yellow); color: var(--navy); font-weight: 700; }
