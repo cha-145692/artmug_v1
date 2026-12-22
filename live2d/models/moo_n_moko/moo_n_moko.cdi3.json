@@ -1,0 +1,832 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX2",
+			"GroupId": "ParamGroup9",
+			"Name": "각도 X2"
+		},
+		{
+			"Id": "ParamAngleY2",
+			"GroupId": "ParamGroup9",
+			"Name": "각도 Y2"
+		},
+		{
+			"Id": "ParamAngleZ2",
+			"GroupId": "ParamGroup9",
+			"Name": "각도 Z2"
+		},
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "ParamGroup9",
+			"Name": "각도 X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "ParamGroup9",
+			"Name": "각도 Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "ParamGroup9",
+			"Name": "각도 Z"
+		},
+		{
+			"Id": "ParamAngleXR",
+			"GroupId": "ParamGroup9",
+			"Name": "각도수정XR"
+		},
+		{
+			"Id": "ParamAngleXL",
+			"GroupId": "ParamGroup9",
+			"Name": "각도수정XL"
+		},
+		{
+			"Id": "Param",
+			"GroupId": "ParamGroup13",
+			"Name": "재킷 온오프"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈 깜빡임"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈 깜빡임"
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈 미소"
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈 미소"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "ParamGroup2",
+			"Name": "눈 X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "ParamGroup2",
+			"Name": "눈 Y"
+		},
+		{
+			"Id": "ParamPupilDilationR",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 동공 확장"
+		},
+		{
+			"Id": "ParamPupilDilationR2",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 동공 확장2"
+		},
+		{
+			"Id": "ParamPupilDilationL",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 동공 확장"
+		},
+		{
+			"Id": "ParamPupilDilationL2",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 동공 확장2"
+		},
+		{
+			"Id": "ParamPupilPR",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈동자 물리"
+		},
+		{
+			"Id": "ParamPupilPR2",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈동자 물리2"
+		},
+		{
+			"Id": "ParamPupilPL",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈동자 물리"
+		},
+		{
+			"Id": "ParamPupilPL2",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈동자 물리2"
+		},
+		{
+			"Id": "ParamHighlightP1",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 하이라이트 물리1"
+		},
+		{
+			"Id": "ParamHighlightPR2",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 하이라이트 물리2"
+		},
+		{
+			"Id": "ParamHighlightPL",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 하이라이트 물리1"
+		},
+		{
+			"Id": "ParamHighlightPL2",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 하이라이트 물리2"
+		},
+		{
+			"Id": "ParamLashPR",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 속눈썹 물리"
+		},
+		{
+			"Id": "ParamLashPR2",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 속눈썹 물리2"
+		},
+		{
+			"Id": "ParamEyelinePR",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 아이라인 물리"
+		},
+		{
+			"Id": "ParamLashPL",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 속눈썹 물리1"
+		},
+		{
+			"Id": "ParamLashPL2",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 속눈썹 물리2"
+		},
+		{
+			"Id": "ParamEyelinePL",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 아이라인 물리"
+		},
+		{
+			"Id": "ParamBrowInnerUP",
+			"GroupId": "ParamGroup2",
+			"Name": "VB_BrowInnerUP"
+		},
+		{
+			"Id": "ParamBrowRForm",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈썹 변형"
+		},
+		{
+			"Id": "ParamBrowRAngle",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈썹 각도"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈썹 위아래로"
+		},
+		{
+			"Id": "ParamBrowLForm",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈썹 변형"
+		},
+		{
+			"Id": "ParamBrowLAngle",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈썹 각도"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈썹 위아래로"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "ParamGroup",
+			"Name": "입 변형"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "ParamGroup",
+			"Name": "입 여닫기"
+		},
+		{
+			"Id": "ParamTongueOut",
+			"GroupId": "ParamGroup",
+			"Name": "혀 내밀기"
+		},
+		{
+			"Id": "ParamMouthX",
+			"GroupId": "ParamGroup",
+			"Name": "입 X"
+		},
+		{
+			"Id": "ParamJawOpen",
+			"GroupId": "ParamGroup",
+			"Name": "JawOpen"
+		},
+		{
+			"Id": "ParamMouthShrug",
+			"GroupId": "ParamGroup",
+			"Name": "MouthShrug"
+		},
+		{
+			"Id": "ParamCheekPuff",
+			"GroupId": "ParamGroup",
+			"Name": "볼 빵빵"
+		},
+		{
+			"Id": "ParamMouthFunnel",
+			"GroupId": "ParamGroup",
+			"Name": "MouthFunnel"
+		},
+		{
+			"Id": "ParamMouthPressLipOpen",
+			"GroupId": "ParamGroup",
+			"Name": "ParamMouthPressLipOpen"
+		},
+		{
+			"Id": "ParamMouthPucker",
+			"GroupId": "ParamGroup",
+			"Name": "MouthPucker"
+		},
+		{
+			"Id": "ParamTonguePhysX1",
+			"GroupId": "ParamGroup",
+			"Name": "혀 물리 X1"
+		},
+		{
+			"Id": "ParamTonguePhysX2",
+			"GroupId": "ParamGroup",
+			"Name": "혀 물리 X2"
+		},
+		{
+			"Id": "ParamTonguePhysY1",
+			"GroupId": "ParamGroup",
+			"Name": "혀 물리 Y1"
+		},
+		{
+			"Id": "ParamTonguePhysY2",
+			"GroupId": "ParamGroup",
+			"Name": "혀 물리 Y2"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "ParamGroup3",
+			"Name": "호흡"
+		},
+		{
+			"Id": "ParamBodyAngleX2",
+			"GroupId": "ParamGroup3",
+			"Name": "몸의 회전 X2"
+		},
+		{
+			"Id": "ParamBodyAngleY2",
+			"GroupId": "ParamGroup3",
+			"Name": "몸의 회전 Y2"
+		},
+		{
+			"Id": "ParamBodyAngleZ2",
+			"GroupId": "ParamGroup3",
+			"Name": "몸의 회전 Z2"
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "ParamGroup3",
+			"Name": "몸의 회전 X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "ParamGroup3",
+			"Name": "몸의 회전 Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "ParamGroup3",
+			"Name": "몸의 회전 Z"
+		},
+		{
+			"Id": "ParamShoulderR",
+			"GroupId": "ParamGroup3",
+			"Name": "오른쪽 어깨"
+		},
+		{
+			"Id": "ParamElbowR",
+			"GroupId": "ParamGroup3",
+			"Name": "오른쪽 팔꿈치"
+		},
+		{
+			"Id": "ParamWristR",
+			"GroupId": "ParamGroup3",
+			"Name": "오른쪽 손목"
+		},
+		{
+			"Id": "ParamFingersR",
+			"GroupId": "ParamGroup3",
+			"Name": "오른쪽 손가락"
+		},
+		{
+			"Id": "ParamWristL",
+			"GroupId": "ParamGroup3",
+			"Name": "왼쪽 손목"
+		},
+		{
+			"Id": "ParamShoulderL",
+			"GroupId": "ParamGroup3",
+			"Name": "왼쪽 어깨"
+		},
+		{
+			"Id": "ParamElbowL",
+			"GroupId": "ParamGroup3",
+			"Name": "왼쪽 팔꿈치"
+		},
+		{
+			"Id": "ParamFingersL",
+			"GroupId": "ParamGroup3",
+			"Name": "왼쪽 손가락"
+		},
+		{
+			"Id": "ParamAhogeX1",
+			"GroupId": "ParamGroup4",
+			"Name": "바보털X1"
+		},
+		{
+			"Id": "ParamAhogeX2",
+			"GroupId": "ParamGroup4",
+			"Name": "바보털X2"
+		},
+		{
+			"Id": "ParamAhogeY1",
+			"GroupId": "ParamGroup4",
+			"Name": "바보털Y1"
+		},
+		{
+			"Id": "ParamAhogeY2",
+			"GroupId": "ParamGroup4",
+			"Name": "바보털Y2"
+		},
+		{
+			"Id": "ParamFrontHairX1",
+			"GroupId": "ParamGroup4",
+			"Name": "앞머리X1"
+		},
+		{
+			"Id": "ParamFrontHairX2",
+			"GroupId": "ParamGroup4",
+			"Name": "앞머리X2"
+		},
+		{
+			"Id": "ParamFrontHairX3",
+			"GroupId": "ParamGroup4",
+			"Name": "앞머리X3"
+		},
+		{
+			"Id": "ParamFrontHairY1",
+			"GroupId": "ParamGroup4",
+			"Name": "앞머리Y1"
+		},
+		{
+			"Id": "ParamFrontHairY2",
+			"GroupId": "ParamGroup4",
+			"Name": "앞머리Y2"
+		},
+		{
+			"Id": "ParamFrontHairY3",
+			"GroupId": "ParamGroup4",
+			"Name": "앞머리Y3"
+		},
+		{
+			"Id": "ParamSideHairX1",
+			"GroupId": "ParamGroup6",
+			"Name": "옆머리X1"
+		},
+		{
+			"Id": "ParamSideHairX2",
+			"GroupId": "ParamGroup6",
+			"Name": "옆머리X2"
+		},
+		{
+			"Id": "ParamSideHairX3",
+			"GroupId": "ParamGroup6",
+			"Name": "옆머리X3"
+		},
+		{
+			"Id": "ParamSideHairY1",
+			"GroupId": "ParamGroup6",
+			"Name": "옆머리Y1"
+		},
+		{
+			"Id": "ParamSideHairY2",
+			"GroupId": "ParamGroup6",
+			"Name": "옆머리Y2"
+		},
+		{
+			"Id": "ParamSideHairY3",
+			"GroupId": "ParamGroup6",
+			"Name": "옆머리Y3"
+		},
+		{
+			"Id": "ParamBackHairX1",
+			"GroupId": "ParamGroup5",
+			"Name": "뒷머리X1"
+		},
+		{
+			"Id": "ParamBackHairX2",
+			"GroupId": "ParamGroup5",
+			"Name": "뒷머리X2"
+		},
+		{
+			"Id": "ParamBackHairX3",
+			"GroupId": "ParamGroup5",
+			"Name": "뒷머리X3"
+		},
+		{
+			"Id": "ParamBackHairX4",
+			"GroupId": "ParamGroup5",
+			"Name": "뒷머리X4"
+		},
+		{
+			"Id": "ParamBackHairY1",
+			"GroupId": "ParamGroup5",
+			"Name": "뒷머리Y1"
+		},
+		{
+			"Id": "ParamBackHairY2",
+			"GroupId": "ParamGroup5",
+			"Name": "뒷머리Y2"
+		},
+		{
+			"Id": "ParamBackHairY3",
+			"GroupId": "ParamGroup5",
+			"Name": "뒷머리Y3"
+		},
+		{
+			"Id": "ParamdecorationX1",
+			"GroupId": "ParamGroup7",
+			"Name": "옷장식X1"
+		},
+		{
+			"Id": "ParamdecorationX2",
+			"GroupId": "ParamGroup7",
+			"Name": "옷장식X2"
+		},
+		{
+			"Id": "ParamdecorationX3",
+			"GroupId": "ParamGroup7",
+			"Name": "옷장식X3"
+		},
+		{
+			"Id": "ParamdecorationY1",
+			"GroupId": "ParamGroup7",
+			"Name": "옷장식Y1"
+		},
+		{
+			"Id": "ParamdecorationY2",
+			"GroupId": "ParamGroup7",
+			"Name": "옷장식Y2"
+		},
+		{
+			"Id": "ParamdecorationY3",
+			"GroupId": "ParamGroup7",
+			"Name": "옷장식Y3"
+		},
+		{
+			"Id": "ParamSkirtX1",
+			"GroupId": "ParamGroup7",
+			"Name": "스커트 X1"
+		},
+		{
+			"Id": "ParamSkirtX2",
+			"GroupId": "ParamGroup7",
+			"Name": "스커트 X2"
+		},
+		{
+			"Id": "ParamSkirtX3",
+			"GroupId": "ParamGroup7",
+			"Name": "스커트 X3"
+		},
+		{
+			"Id": "ParamSkirtY1",
+			"GroupId": "ParamGroup7",
+			"Name": "스커트 Y1"
+		},
+		{
+			"Id": "ParamSkirtY2",
+			"GroupId": "ParamGroup7",
+			"Name": "스커트 Y2"
+		},
+		{
+			"Id": "ParamSkirtY3",
+			"GroupId": "ParamGroup7",
+			"Name": "스커트 Y3"
+		},
+		{
+			"Id": "ParamSleeveX1",
+			"GroupId": "ParamGroup7",
+			"Name": "소매 X1"
+		},
+		{
+			"Id": "ParamSleeveX2",
+			"GroupId": "ParamGroup7",
+			"Name": "소매 X2"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroup9",
+			"GroupId": "",
+			"Name": "각도 XYZ"
+		},
+		{
+			"Id": "ParamGroup13",
+			"GroupId": "",
+			"Name": "표정"
+		},
+		{
+			"Id": "ParamGroup2",
+			"GroupId": "",
+			"Name": "눈"
+		},
+		{
+			"Id": "ParamGroup",
+			"GroupId": "",
+			"Name": "입"
+		},
+		{
+			"Id": "ParamGroup3",
+			"GroupId": "",
+			"Name": "몸"
+		},
+		{
+			"Id": "ParamGroup4",
+			"GroupId": "",
+			"Name": "앞머리"
+		},
+		{
+			"Id": "ParamGroup6",
+			"GroupId": "",
+			"Name": "옆머리"
+		},
+		{
+			"Id": "ParamGroup5",
+			"GroupId": "",
+			"Name": "뒷머리"
+		},
+		{
+			"Id": "ParamGroup7",
+			"GroupId": "",
+			"Name": "의상"
+		}
+	],
+	"Parts": [
+		{
+			"Id": "Part",
+			"Name": "차이점"
+		},
+		{
+			"Id": "Part2",
+			"Name": "표현"
+		},
+		{
+			"Id": "Part3",
+			"Name": "캐릭터"
+		},
+		{
+			"Id": "Part4",
+			"Name": "★머리"
+		},
+		{
+			"Id": "Part27",
+			"Name": "★ 사이드 테일"
+		},
+		{
+			"Id": "Part34",
+			"Name": "★ 재킷"
+		},
+		{
+			"Id": "Part44",
+			"Name": "★ 재킷 소매"
+		},
+		{
+			"Id": "Part47",
+			"Name": "★ 상체"
+		},
+		{
+			"Id": "Part50",
+			"Name": "★스커트"
+		},
+		{
+			"Id": "Part51",
+			"Name": "★소매"
+		},
+		{
+			"Id": "Part54",
+			"Name": "★손"
+		},
+		{
+			"Id": "Part57",
+			"Name": "★발"
+		},
+		{
+			"Id": "Part60",
+			"Name": "★ 뒷부분"
+		},
+		{
+			"Id": "Part61",
+			"Name": "★머리 뒤"
+		},
+		{
+			"Id": "Part5",
+			"Name": "● 앞머리"
+		},
+		{
+			"Id": "Part6",
+			"Name": "●사이드 1"
+		},
+		{
+			"Id": "Part11",
+			"Name": "●얼굴 부품"
+		},
+		{
+			"Id": "Part20",
+			"Name": "얼굴"
+		},
+		{
+			"Id": "Part21",
+			"Name": "●귀"
+		},
+		{
+			"Id": "Part22",
+			"Name": "●사이드 2"
+		},
+		{
+			"Id": "Part28",
+			"Name": "경단"
+		},
+		{
+			"Id": "Part31",
+			"Name": "사이드 테일"
+		},
+		{
+			"Id": "Part35",
+			"Name": "재킷 L"
+		},
+		{
+			"Id": "Part39",
+			"Name": "재킷 R"
+		},
+		{
+			"Id": "Part45",
+			"Name": "재킷 소매 L"
+		},
+		{
+			"Id": "Part46",
+			"Name": "재킷 소매 R"
+		},
+		{
+			"Id": "Part48",
+			"Name": "●명찰"
+		},
+		{
+			"Id": "Part49",
+			"Name": "최고의"
+		},
+		{
+			"Id": "Part52",
+			"Name": "소매 길이 L"
+		},
+		{
+			"Id": "Part53",
+			"Name": "슬리브 R"
+		},
+		{
+			"Id": "Part55",
+			"Name": "핸드 L"
+		},
+		{
+			"Id": "Part56",
+			"Name": "핸드 R"
+		},
+		{
+			"Id": "Part58",
+			"Name": "●풋 L"
+		},
+		{
+			"Id": "Part59",
+			"Name": "●발 R"
+		},
+		{
+			"Id": "Part7",
+			"Name": "사이드 1L"
+		},
+		{
+			"Id": "Part9",
+			"Name": "사이드 1R"
+		},
+		{
+			"Id": "Part15",
+			"Name": "●눈썹"
+		},
+		{
+			"Id": "Part16",
+			"Name": "●눈"
+		},
+		{
+			"Id": "Part12",
+			"Name": "●입"
+		},
+		{
+			"Id": "Part19",
+			"Name": "●뺨"
+		},
+		{
+			"Id": "Part63",
+			"Name": "그림자"
+		},
+		{
+			"Id": "Part23",
+			"Name": "사이드 2L"
+		},
+		{
+			"Id": "Part25",
+			"Name": "사이드 2R"
+		},
+		{
+			"Id": "Part29",
+			"Name": "경단 1"
+		},
+		{
+			"Id": "Part30",
+			"Name": "경단 2"
+		},
+		{
+			"Id": "Part32",
+			"Name": "사이드 테일 1"
+		},
+		{
+			"Id": "Part33",
+			"Name": "사이드 테일 2"
+		},
+		{
+			"Id": "Part36",
+			"Name": "리본"
+		},
+		{
+			"Id": "Part37",
+			"Name": "재킷 화이트 L"
+		},
+		{
+			"Id": "Part38",
+			"Name": "재킷 밑단 L"
+		},
+		{
+			"Id": "Part40",
+			"Name": "포켓"
+		},
+		{
+			"Id": "Part42",
+			"Name": "재킷 화이트 R"
+		},
+		{
+			"Id": "Part43",
+			"Name": "재킷 밑단 R"
+		},
+		{
+			"Id": "Part8",
+			"Name": "사이드 1-1L"
+		},
+		{
+			"Id": "Part10",
+			"Name": "사이드 1-1R"
+		},
+		{
+			"Id": "Part62",
+			"Name": "눈L"
+		},
+		{
+			"Id": "Part18",
+			"Name": "눈 R"
+		},
+		{
+			"Id": "Part13",
+			"Name": "구상"
+		},
+		{
+			"Id": "Part14",
+			"Name": "구하"
+		},
+		{
+			"Id": "Part24",
+			"Name": "사이드 2-1L"
+		},
+		{
+			"Id": "Part26",
+			"Name": "사이드 2-1R"
+		},
+		{
+			"Id": "Part41",
+			"Name": "포켓 브래킷"
+		}
+	]
+}
