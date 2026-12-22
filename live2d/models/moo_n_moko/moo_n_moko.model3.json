@@ -1,0 +1,27 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "moo_n_moko.moc3",
+		"Textures": [
+			"moo_n_moko.8192/texture_00.png",
+			"moo_n_moko.8192/texture_01.png"
+		],
+		"Physics": "moo_n_moko.physics3.json",
+		"DisplayInfo": "moo_n_moko.cdi3.json"
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeROpen",
+				"ParamEyeLOpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": []
+		}
+	]
+}
