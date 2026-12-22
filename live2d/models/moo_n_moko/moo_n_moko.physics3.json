@@ -1039,7 +1039,7 @@
 						"X": 0,
 						"Y": 30
 					},
-					"Mobility": 0.95,
+					"Mobility": 0.91,
 					"Delay": 1,
 					"Acceleration": 1,
 					"Radius": 10
@@ -1233,7 +1233,7 @@
 						"X": 0,
 						"Y": 30
 					},
-					"Mobility": 0.95,
+					"Mobility": 0.91,
 					"Delay": 1,
 					"Acceleration": 1,
 					"Radius": 10
@@ -1427,7 +1427,7 @@
 						"X": 0,
 						"Y": 30
 					},
-					"Mobility": 0.95,
+					"Mobility": 0.91,
 					"Delay": 1,
 					"Acceleration": 1,
 					"Radius": 10
